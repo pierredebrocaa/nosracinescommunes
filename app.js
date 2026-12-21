@@ -862,7 +862,7 @@ function offrirHTML(p, link, titre) {
         <button class="btn btn-clair btn-perso" type="button" data-copier><img class="perso-img" src="dessins/perso-cles.png" alt=""><span>Copier le lien</span></button>
       </div>
       ${groupeHTML(p, link)}
-      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair btn-perso" href="#etiquette-${p.code}"><img class="perso-img" src="dessins/perso-cadre.png" alt="">Imprimer le carton</a></div>${miniCarton(p)}</div>
+      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair btn-perso" href="#etiquette-${p.code}"><img class="perso-img" src="dessins/perso-saute.png" alt="">Imprimer le carton</a></div>${miniCarton(p)}</div>
     </div>`;
 }
 function brancherOffrir(box, p, link) {
@@ -941,7 +941,7 @@ function renderEtiquette(code) {
         <p class="aide">Facultatif, quelques mots suffisent.</p></div>
       <div class="champ"><label for="etq-sig">Signé</label>
         <input id="etq-sig" type="text" maxlength="30" value="${esc(p.pseudo || '')}" placeholder="Ton prénom"></div>
-      <p class="centre"><button class="btn btn-perso" type="button" id="etq-print"><img class="perso-img" src="dessins/perso-cadre.png" alt="">Imprimer</button></p>
+      <p class="centre"><button class="btn btn-perso" type="button" id="etq-print"><img class="perso-img" src="dessins/perso-saute.png" alt="">Imprimer</button></p>
       <p class="aide centre">Sur un papier un peu épais, c'est mieux. Découpe le long des pointillés.</p>
       <p class="aide centre etq-mobile">Pour imprimer, ouvre plutôt cette page sur un ordinateur. Ou envoie simplement le lien de ta plante.</p>
     </div>
