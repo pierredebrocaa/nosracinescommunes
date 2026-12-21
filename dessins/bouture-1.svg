@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 460">
+        <defs>
+          <filter id="encre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+          <path id="feuille-forme" d="M0 0 C -15 -6, -24 -28, -11 -42 C -5 -49, -1 -52, 1 -61 C 3 -52, 8 -49, 14 -42 C 27 -28, 15 -6, 0 0 Z"/>
+          <g id="feuille-dessin">
+            <use href="#feuille-forme" fill="#3F7A45" fill-opacity=".5" transform="translate(3,2)"/>
+            <path d="M-3 -10 C -9 -22, -6 -34, -1 -44" stroke="#D9C96A" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+            <use href="#feuille-forme" fill="none" stroke="#23304A" stroke-width="1.4"/>
+            <path d="M0 -2 C 0 -20, 1 -40, 1 -57" stroke="#23304A" stroke-width=".9" fill="none"/>
+          </g>
+        </defs>
+        <path d="M130 262 C 160 256, 240 268, 270 262 L272 400 C 270 418, 258 422, 200 422 C 142 422, 130 418, 128 400 Z" fill="#9FC3B8" opacity=".28"/>
+        <g filter="url(#encre)" fill="none" stroke="#23304A" stroke-linecap="round">
+          <path d="M128 214 C 126 260, 124 330, 128 400 C 130 418, 142 424, 200 424 C 258 424, 270 418, 272 400 C 276 330, 274 260, 272 214" stroke-width="1.8"/>
+          <ellipse cx="200" cy="213" rx="72" ry="10" stroke-width="1.5"/>
+          <path d="M130 262 C 160 256, 240 268, 270 262" stroke-width="1.1"/>
+          <path d="M196 392 C 192 340, 204 290, 198 240 C 192 190, 176 150, 196 110 C 214 74, 262 70, 290 96 C 318 122, 322 170, 316 214 C 312 244, 326 270, 344 290" stroke-width="2.2"/>
+          <g stroke-width=".9"><path d="M196 392 C 186 400, 178 404, 168 413"/><path d="M197 394 C 205 404, 214 406, 224 415"/><path d="M195 390 C 190 398, 192 408, 186 419"/><path d="M198 391 C 210 395, 224 395, 236 404"/><path d="M196 388 C 184 392, 172 390, 160 398"/></g>
+          <g filter="none">
+            <use href="#feuille-dessin" transform="translate(198,246) rotate(-62) scale(1)"/>
+            <use href="#feuille-dessin" transform="translate(191,196) rotate(54) scale(.9)"/>
+            <use href="#feuille-dessin" transform="translate(183,148) rotate(-58) scale(1.05)"/>
+            <use href="#feuille-dessin" transform="translate(214,84) rotate(-14) scale(.85)"/>
+            <use href="#feuille-dessin" transform="translate(262,80) rotate(28) scale(1)"/>
+            <use href="#feuille-dessin" transform="translate(305,118) rotate(70) scale(.95)"/>
+            <use href="#feuille-dessin" transform="translate(318,176) rotate(-80) scale(1.1)"/>
+            <use href="#feuille-dessin" transform="translate(318,240) rotate(100) scale(.9)"/>
+            <use href="#feuille-dessin" transform="translate(343,288) rotate(132) scale(.75)"/>
+          </g>
+        </g>
+        <path d="M146 242 C 144 290, 144 340, 148 392" stroke="#fff" stroke-width="3" opacity=".8" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Nos racines communes</title>
+<meta name="robots" content="noindex">
+<script>
+  // Lien court à donner avec une bouture : /giono ouvre l'inscription avec Giono déjà choisie.
+  var n = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, '');
+  location.replace('/' + (n && !/[.\/]/.test(n) ? '?de=' + encodeURIComponent(n) : '') + location.hash);
+</script></head>
+<body><p><a href="/">Nos racines communes</a></p></body></html>

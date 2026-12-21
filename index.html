@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nos racines communes</title>
+<meta name="description" content="La nature est un commun : ici, les plantes se partagent en bouture, de main en main, sans jamais se vendre. Inscris la tienne et suis sa famille sur la carte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30C6 26 4 15 9 9c3-4 6-4 7-8 1 4 4 4 7 8 5 6 3 17-7 21z' fill='%233F7A45'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nos racines communes">
+<meta property="og:title" content="Nos racines communes : une plante, offerte de main en main">
+<meta property="og:description" content="La nature est un commun. Ici, les plantes se partagent en bouture, de main en main : inscris la tienne et suis sa famille sur la carte.">
+<meta property="og:url" content="https://nosracinescommunes.fr/">
+<meta property="og:image" content="https://nosracinescommunes.fr/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dessin de Pierre : un immeuble parisien où une plante descend de balcon en balcon, avec le titre Une plante, offerte de main en main.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,800;1,9..144,400&family=Figtree:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="demo" class="demo hidden">Aperçu : les plantes et articles présentés ici sont imaginaires.</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#accueil" data-name>Nos racines communes</a>
+  <nav><a href="#inscrire" class="nav-cta">Inscrire<span class="nav-long"> ma plante</span></a><a href="#donner" class="nav-sec">Boutures à donner</a><a href="#carte" class="nav-sec">La carte</a><a href="#registre" class="nav-sec">Familles</a><a href="#questions" class="nav-sec">FAQ</a></nav>
+</div></header>
+
+<main>
+<!-- ACCUEIL -->
+<div id="view-home">
+  <div class="wrap hero">
+    <div class="scene-titre">
+      <h1><span class="t1">Une</span> <span class="t2">plante,</span> <span class="t3">offerte</span> <span class="t4">de main</span> <span class="t5">en main.</span></h1>
+      <div class="dessin"><img class="fond" src="dessins/immeuble-partage.webp" srcset="dessins/immeuble-partage-m.webp 760w, dessins/immeuble-partage.webp 1350w" sizes="(max-width: 700px) 55vw, 1000px" alt="Dessin de Pierre : dans un immeuble parisien, une voisine fait descendre une plante en pot au bout d'une ficelle jusqu'au balcon du dessous, sous le regard des autres voisins" width="1350" height="1090"><img class="ballon" src="dessins/ballon.webp" alt="" width="36" height="54">
+      </div>
+    </div>
+    <p class="soustitre">Tu as une plante qui fait des boutures&nbsp;? <span style="white-space:nowrap">Offre-en une</span>, et suis sur la carte jusqu'où elle voyage.</p>
+    <p class="exemple hidden" id="exemple"></p>
+    <ol class="trois">
+      <li>Tu offres une bouture de ta plante&nbsp;: à une voisine, un ami, quelqu'un sur Leboncoin.</li>
+      <li>La personne l'inscrit ici, avec le nom de ta plante.</li>
+      <li>Un fil les relie sur la carte. Et ça recommence.</li>
+    </ol>
+    <div class="actions-accueil">
+      <a class="btn btn-grand" href="#inscrire">Inscrire ma plante</a>
+      <a class="btn btn-grand btn-clair" href="#donner">Trouver une bouture</a>
+    </div>
+    <p class="commun">Ici, rien ne se vend&nbsp;: une bouture s'offre, ou s'échange contre une autre.</p>
+    <p class="compte" id="compte"></p>
+  </div>
+
+  <section class="bande gris" id="carte"><div class="wrap centre">
+    <h2>Où elles poussent.</h2>
+    <p class="pale" style="font-size:19px">Chaque fil relie une plante à celle qui lui a donné sa bouture.</p>
+    <img class="illus-carte" src="dessins/carte-des-fils.webp" srcset="dessins/carte-des-fils-m.webp 700w, dessins/carte-des-fils.webp 1240w" sizes="(max-width: 700px) 55vw, 620px" alt="Dessin de Pierre : dans un salon, un homme debout sur une échelle tend des fils verts d'une ville à l'autre sur une grande carte de France accrochée au mur" width="1240" height="885" loading="lazy">
+    <div class="filtres" id="filtres"></div>
+    <div class="cadre"><div id="map" role="region" aria-label="Carte des plantes"></div></div>
+  </div></section>
+
+  <section class="bande" id="donner"><div class="wrap">
+    <div class="centre"><h2>Boutures à donner.</h2>
+    <p class="pale" style="font-size:19px">Ces plantes ont des boutures en trop. Demande-en une&nbsp;: ton mot part par e-mail à la personne qui la soigne.</p></div>
+    <img class="illus" src="dessins/bouture-manteau.webp" srcset="dessins/bouture-manteau-m.webp 600w, dessins/bouture-manteau.webp 912w" sizes="(max-width: 700px) 60vw, 300px" alt="Dessin de Pierre : dans la rue, un homme en imperméable ouvre son manteau rempli de petits pots de boutures devant un passant ravi" width="912" height="885" loading="lazy">
+    <ul class="a-donner-liste" id="donner-liste"></ul>
+    <p class="pale centre a-donner-aide">Tu as des boutures en trop&nbsp;? Coche «&nbsp;J'ai des boutures à donner&nbsp;» en inscrivant ta plante, ou avec le lien reçu par e-mail. Ton adresse reste cachée.</p>
+  </div></section>
+
+  <section class="bande gris" id="registre-section"><div class="wrap">
+    <div class="centre"><h2>Les familles.</h2>
+    <p class="pale" style="font-size:19px">Chaque plante mère ouvre une famille. Touche un nom pour la voir.</p></div>
+    <img class="illus" src="dessins/photo-plantes.webp" srcset="dessins/photo-plantes-m.webp 700w, dessins/photo-plantes.webp 879w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : un photographe sous son drap noir fait poser un groupe de plantes en pots : « Ne bougez plus ! Cheeeese… », la photo de famille" width="879" height="706" loading="lazy">
+    <div class="registre-cadre">
+      <div class="cherche"><label for="cherche" class="sr">Chercher une plante</label>
+        <input id="cherche" type="search" placeholder="Chercher une plante ou une ville" autocomplete="off">
+        <ul id="cherche-res" class="cherche-res"></ul></div>
+      <ul class="lignees" id="registre"></ul>
+      <p class="centre"><button type="button" class="btn btn-clair hidden" id="toutes">Voir toutes les familles</button></p>
+    </div>
+  </div></section>
+
+  <section class="bande" id="ecrire"><div class="wrap centre">
+    <h2>Écris-moi.</h2>
+    <img class="illus" src="dessins/courrier-grenier.webp" srcset="dessins/courrier-grenier-m.webp 700w, dessins/courrier-grenier.webp 1100w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : dans un grenier sous les poutres, un homme lit son courrier à son bureau, à côté d'un pothos, pendant qu'un facteur arrive avec un sac rempli de lettres" width="1100" height="740" loading="lazy">
+    <p class="chapo">Une idée, une photo de ta plante, l'histoire de ta bouture&nbsp;? Écris-moi, je lis tout.</p>
+    <p style="margin-top:28px"><a class="btn" id="mail-btn" href="#ecrire">Écrire un e-mail</a></p>
+    <p class="pale" id="mail-txt" style="font-size:15px;margin-top:14px"></p>
+    <p class="pale" style="margin-top:28px">Ta question a peut-être déjà sa réponse dans <a href="#questions">les questions fréquentes</a>. Et les nouvelles du projet sont dans <a href="#journal">le journal</a>.</p>
+  </div></section>
+</div>
+
+<!-- INSCRIPTION -->
+<section id="view-form" class="bande hidden" style="padding-top:40px"><div class="wrap fiche">
+  <h1>Inscrire ma plante.</h1>
+  <p class="pale" id="form-intro" style="margin-bottom:40px">Un nom, une origine, une date, un lieu. Une minute suffit.</p>
+  <form id="f" novalidate>
+    <div class="champ" id="from-box">
+      <label for="from">D'où vient ta plante&nbsp;?</label>
+      <div id="from-search"><input id="from" type="text" autocomplete="off" placeholder="Le nom de sa plante d'origine, par exemple Giono"><ul class="liste hidden" id="from-sug"></ul></div>
+      <div id="from-chosen" class="choisie hidden"></div>
+      <p class="aide" id="to-mere-p"><button type="button" class="lien" id="to-mere">Elle ne vient d'aucune plante du site, ou je ne sais pas</button></p>
+    </div>
+    <div class="champ hidden" id="mere-box">
+      <p>Elle sera une plante mère : une nouvelle famille commence avec elle.</p>
+      <p class="aide garde-fou">On te l'a offerte&nbsp;? Demande à la personne le nom de sa plante&nbsp;: elle est peut-être déjà sur le site, et ta bouture rejoindra sa famille.<br>C'est une bouture d'une de tes plantes&nbsp;? Inscris d'abord la plante d'origine, puis celle-ci comme sa bouture.</p>
+      <label for="espece">Son espèce</label>
+      <input id="espece" type="text" maxlength="40" list="especes" placeholder="Pothos, Monstera, Pilea…">
+      <p class="aide">Écris-la comme tu la connais. Des suggestions s'affichent en tapant, mais tu peux mettre n'importe quelle plante.</p>
+      <datalist id="especes"><option>Aloe vera</option><option>Anthurium</option><option>Arbre de jade</option><option>Avocatier</option><option>Basilic</option><option>Bégonia</option><option>Cactus</option><option>Calathea</option><option>Caoutchouc</option><option>Ceropegia</option><option>Ciboulette</option><option>Coleus</option><option>Dracaena</option><option>Echeveria</option><option>Ficus</option><option>Ficus lyrata</option><option>Figuier</option><option>Fleur de lune</option><option>Fougère</option><option>Géranium</option><option>Hortensia</option><option>Hoya</option><option>Kalanchoé</option><option>Lavande</option><option>Lierre</option><option>Maranta</option><option>Menthe</option><option>Misère</option><option>Monstera</option><option>Oiseau de paradis</option><option>Olivier</option><option>Orchidée</option><option>Peperomia</option><option>Philodendron</option><option>Pilea</option><option>Plante araignée</option><option>Pothos</option><option>Romarin</option><option>Rosier</option><option>Sansevieria</option><option>Schefflera</option><option>Scindapsus</option><option>Senecio (plante collier de perles)</option><option>Succulente</option><option>Syngonium</option><option>Thym</option><option>Tradescantia</option><option>Yucca</option><option>Zamioculcas</option></datalist>
+      <p class="aide"><button type="button" class="lien" id="to-child">En fait, elle vient d'une plante déjà inscrite</button></p>
+    </div>
+    <div class="champ">
+      <label for="nom">Son nom</label>
+      <input id="nom" class="main" type="text" maxlength="30" autocomplete="off" placeholder="Lucette, Basilic, Petite Tige…">
+      <p class="aide" id="nom-aide">Un nom que personne n'a encore pris. Choisis-le bienveillant : un nom blessant, offensant ou raciste sera modifié ou retiré.</p>
+    </div>
+
+
+    <div class="champ">
+      <label for="naissance">Sa date de naissance</label>
+      <input id="naissance" type="date">
+      <p class="aide" id="naissance-aide">Le jour où la bouture a été coupée, même approximatif. Pour une plante mère, le jour de son arrivée chez toi suffit.</p>
+    </div>
+
+    <div class="champ">
+      <label for="ville">Sa ville</label>
+      <div id="fr-box"><input id="ville" type="text" autocomplete="off" placeholder="Ta commune, ou une ville à l'étranger"><ul class="liste hidden" id="ville-sug"></ul></div>
+      <div id="abroad-box" class="hidden" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
+        <input id="ville2" type="text" maxlength="80" placeholder="Ville" aria-label="Ville"><input id="pays" type="text" maxlength="60" placeholder="Pays" aria-label="Pays">
+      </div>
+      <p class="aide"><span id="ville-ok"></span> <button type="button" class="lien" id="abroad">Elle vit hors de France</button></p>
+    </div>
+
+    <div class="champ">
+      <span class="q">Sa photo <span class="pale" style="font-weight:400">(facultatif)</span></span>
+      <div class="photo-zone">
+        <img id="photo-apercu" class="hidden" alt="Aperçu de la photo">
+        <input id="photo" type="file" accept="image/*" class="cache">
+        <label class="photo-btn" for="photo" id="photo-label">Choisir une photo</label>
+        <button type="button" class="lien hidden" id="photo-retirer">Retirer</button>
+      </div>
+      <p class="aide" id="photo-aide">Tu pourras aussi me l'envoyer plus tard par e-mail.</p>
+    </div>
+
+    <div class="champ encadre">
+      <label for="email">Ton e-mail, pour suivre ta plante <span class="pale" style="font-weight:400">(facultatif, mais conseillé)</span></label>
+      <input id="email" type="email" maxlength="120" autocomplete="email" placeholder="Ton e-mail">
+      <ul class="avantages">
+        <li>Ton lien personnel pour donner des nouvelles de ta plante, avec photos, quand tu veux.</li>
+        <li>Un petit mot à chaque anniversaire, et à chaque bouture qui naît d'elle.</li>
+        <li>Ton e-mail n'est jamais affiché ni partagé, et tu peux te désabonner à tout moment.</li>
+      </ul>
+      <label class="case"><input type="checkbox" id="a-donner"> J'ai des boutures de cette plante à donner. <span class="pale">Des gens pourront me les demander par e-mail, sans voir mon adresse.</span></label>
+    </div>
+
+    <details class="plus">
+      <summary><span class="lien">Ajouter ton prénom ou un petit mot</span>, si tu veux</summary>
+      <div class="champ"><label for="pseudo">Ton prénom</label><input id="pseudo" type="text" maxlength="40" autocomplete="given-name"></div>
+      <div class="champ"><label for="message">Un petit mot sur elle</label><textarea id="message" maxlength="200" placeholder="Elle vit près de la fenêtre de la cuisine…"></textarea></div>
+    </details>
+
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err hidden" id="err"></p>
+    <button class="btn" id="submit">Inscrire ma plante</button>
+  </form>
+</div></section>
+
+<!-- FICHE -->
+<section id="view-plant" class="bande hidden" style="padding-top:40px"><div class="wrap" id="plant"></div></section>
+
+<!-- JOURNAL -->
+<section id="view-etiquette" class="bande hidden" style="padding-top:40px"><div class="wrap" id="etiquette"></div></section>
+
+<section id="view-carnet" class="bande hidden" style="padding-top:40px"><div class="wrap fiche" id="carnet"></div></section>
+
+<section id="view-journal" class="bande hidden" style="padding-top:40px"><div class="wrap">
+  <div class="centre">
+    <h1>Le journal.</h1>
+    <p class="chapo">Les nouvelles du projet, racontées au fil des saisons.</p>
+  </div>
+  <div class="journal" id="journal"></div>
+</div></section>
+<section id="view-vie" class="bande hidden" style="padding-top:40px"><div class="wrap">
+  <div class="centre">
+    <h1>La récré.</h1>
+    <p class="chapo">Un quiz pour tester ton œil, les plantes tout juste arrivées et les records des familles.</p>
+    <img class="illus" src="dessins/tapissage-monstera.webp" srcset="dessins/tapissage-monstera-m.webp 700w, dessins/tapissage-monstera.webp 946w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : au commissariat, derrière la vitre, quatre plantes alignées pour une séance d'identification ; une dame désigne la première : « C'est lui, le 1, le monstera ! »" width="946" height="691" loading="lazy">
+  </div>
+  <a class="quiz-carte" href="#quiz"><img src="dessins/quiz-badge.webp" alt="Quiz" width="232" height="48"><span>On reconnaît tous les logos des grandes marques, mais de moins en moins les plantes. Sauras-tu prouver le contraire&nbsp;? <u>Vingt photos, c'est parti.</u></span></a>
+    <div class="vie-grille">
+      <div><h3>Tout juste inscrites</h3><ul class="arrivees" id="liste-arrivees"></ul></div>
+      <div id="records-bloc"><h3>Records et curiosités</h3><ul class="records" id="records"></ul></div>
+    </div>
+</div></section>
+
+<section id="view-faq" class="bande hidden" style="padding-top:40px"><div class="wrap faq">
+  <div class="centre">
+    <h1>Questions fréquentes.</h1>
+    <p class="chapo">Tout ce qu'il faut savoir avant d'inscrire ou d'offrir une bouture.</p>
+  </div>
+      <details><summary>Ma bouture vient d'une plante qui n'est pas sur le site, je fais comment&nbsp;?</summary><p>Inscris-la quand même&nbsp;: dans le formulaire, choisis «&nbsp;Elle ne vient d'aucune plante du site, ou je ne sais pas&nbsp;». Sa famille commencera avec elle. Si sa plante d'origine s'inscrit un jour, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
+      <details><summary>J'ai fait des boutures de ma plante et je les garde, je fais comment&nbsp;?</summary><p>Inscris d'abord ta plante d'origine, puis chaque bouture en indiquant le nom de la plante d'origine à «&nbsp;D'où vient ta plante&nbsp;?&nbsp;». Juste après une inscription, le bouton «&nbsp;Inscrire une bouture de…&nbsp;» le fait pour toi. Si tu as déjà inscrit tes boutures avant leur plante d'origine, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
+      <details><summary>Je veux proposer une bouture à quelqu'un que je ne connais pas.</summary><p>Sur la fiche de ta plante, dans «&nbsp;Offrir une bouture&nbsp;», ouvre «&nbsp;Proposer une bouture dans un groupe&nbsp;»&nbsp;: un message est prêt à copier, avec une image du site à joindre. Pour savoir où le publier, regarde <a href="#questions" data-faq="faq-groupes">où trouver des gens à qui en offrir</a>.</p></details>
+      <details><summary>J'ai offert une bouture, comment la relier à ma plante&nbsp;?</summary><p>Donne-lui le nom de ta plante&nbsp;: c'est lui qui permet de rattacher sa bouture. Le plus simple est de lui envoyer le lien de ta plante, depuis «&nbsp;Offrir une bouture&nbsp;» (WhatsApp, SMS ou e-mail)&nbsp;: le formulaire s'ouvrira avec ta plante déjà indiquée.</p></details>
+      <details><summary>Je peux inscrire n'importe quelle plante&nbsp;?</summary><p>Oui : pothos, monstera, misère, basilic, ciboulette… Toute plante qui se bouture ou se divise peut avoir sa famille.</p></details>
+      <details><summary>C'est vraiment gratuit&nbsp;?</summary><p>Oui. Le site est gratuit, sans publicité et sans but lucratif. Et les boutures ne se vendent pas&nbsp;: elles s'offrent, ou elles s'échangent contre une autre.</p></details>
+      <details><summary>Qu'est-ce qui est visible de moi&nbsp;?</summary><p>Le nom de ta plante, sa ville, sa date de naissance, ton prénom et ton petit mot si tu en mets un. Ton e-mail n'est jamais affiché ni partagé.</p></details>
+      <details><summary>Comment marche «&nbsp;Boutures à donner&nbsp;»&nbsp;?</summary><p>Si ta plante fait plus de boutures que tu n'en as l'usage, coche «&nbsp;J'ai des boutures à donner&nbsp;» en l'inscrivant, ou plus tard avec le lien reçu par e-mail. Elle apparaît alors dans la liste de l'accueil. Quand quelqu'un en demande une, tu reçois son petit mot par e-mail&nbsp;: tu réponds si tu veux, et ton adresse ne lui est donnée qu'à ce moment-là. Plus de boutures&nbsp;? Décoche la case, avec le même lien.</p></details>
+      <details id="faq-groupes"><summary>Où trouver des boutures, ou des gens à qui en offrir&nbsp;?</summary>
+        <p><b>Sur Leboncoin</b>, dans <i>Maison et jardin &gt; Jardin et plantes</i>, cherche «&nbsp;bouture&nbsp;», «&nbsp;bouture gratuite&nbsp;» ou le nom d'une plante, et trie par distance. Les annonces de dons sont souvent les plus proches de l'esprit du site, et tu peux enregistrer ta recherche pour être prévenu des nouvelles annonces.</p>
+        <p><b>Dans les bouturothèques des bibliothèques</b> : de plus en plus de médiathèques ont un coin où l'on dépose et prend librement des boutures. Glisse le petit carton de ta plante dans le pot&nbsp;!</p>
+        <p><b>Sur les applications de dons entre voisins</b>, comme Geev, et <b>dans ton immeuble</b>&nbsp;: un mot dans le hall avec le carton du site, ça marche très bien.</p>
+        <p><b>Sur Facebook</b>, dans les groupes de troc et de dons de boutures, par exemple <a href="https://www.facebook.com/groups/472272046561386/" target="_blank" rel="noopener">ce groupe</a> et <a href="https://www.facebook.com/groups/218955508691191/" target="_blank" rel="noopener">celui-ci</a>, ou en <a href="https://www.facebook.com/search/groups?q=plantes%20boutures%20graines%20dons%20%C3%A9changes" target="_blank" rel="noopener">cherchant d'autres groupes de boutures</a>.</p></details>
+      <details><summary>Est-ce que je peux choisir n'importe quel nom&nbsp;?</summary><p>Presque : il doit être unique et bienveillant. Les noms blessants, offensants, racistes ou déplacés sont modifiés ou retirés, tout comme les petits mots.</p></details>
+      <details><summary>J'ai perdu le lien de ma plante, comment le retrouver&nbsp;?</summary><p>Il est dans les e-mails que le site t'a envoyés (le mail de bienvenue, par exemple). Tu peux aussi retrouver ta plante en tapant son nom dans «&nbsp;Offrir une bouture&nbsp;». Et si tu ne t'en sors pas, <a href="#ecrire">écris-moi</a>&nbsp;: je te renvoie ton lien.</p></details>
+      <details><summary>Comment modifier ou retirer ma plante&nbsp;?</summary><p><a href="#ecrire">Écris-moi</a>, je m'en occupe.</p></details>
+  <div class="conseils">
+      <h2>Prendre soin de sa bouture.</h2>
+      <p>Quelques pages que je trouve claires pour bien démarrer, et une pour l'inspiration :</p>
+      <ul>
+        <li><a href="https://www.dehaese.fr/blog/bouturage-multiplier-plantes/" target="_blank" rel="noopener">Le bouturage : multiplier ses plantes facilement et gratuitement</a>, sur le blog de Dehaese</li>
+        <li><a href="https://www.gammvert.fr/conseils-idees/multiplication-des-plantes-bouturage-division" target="_blank" rel="noopener">Multiplier ses plantes par bouturage et division</a>, sur Gamm vert</li>
+        <li><a href="https://www.tiptoe.fr/fr-fr/blogs/journal/17-idees-deco-amenager-salon-plantes" target="_blank" rel="noopener">17 idées déco pour aménager son salon avec des plantes</a>, sur le journal de Tiptoe</li>
+      </ul>
+    </div>
+  <p class="centre pale" style="margin-top:36px">Une autre question&nbsp;? <a href="#ecrire">Écris-moi.</a></p>
+</div></section>
+
+<section id="view-offrir" class="bande hidden" style="padding-top:40px"><div class="wrap" style="max-width:620px">
+  <h1>Offrir une bouture.</h1>
+  <img class="illus" src="dessins/train-lyon.webp" srcset="dessins/train-lyon-m.webp 700w, dessins/train-lyon.webp 1100w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : sur un quai de gare, une dame fait au revoir à une plante en pot installée à la fenêtre d'un train : elle part vivre à Lyon" width="1100" height="916" loading="lazy">
+  <p class="chapo" style="text-align:left">Tu as donné, ou tu vas donner, une bouture de ta plante. Envoie son lien à la personne qui la reçoit&nbsp;: elle l'inscrira en une minute.</p>
+  <div class="champ" style="margin-top:28px">
+    <label for="o-cherche">Quelle est ta plante&nbsp;?</label>
+    <input id="o-cherche" type="search" autocomplete="off" placeholder="Tape son nom, par exemple Giono">
+    <ul class="o-res" id="o-res"></ul>
+    <p class="aide">Elle n'est pas encore sur le site&nbsp;? <a href="#inscrire-mere">Ajoute-la d'abord</a>, puis reviens ici.</p>
+  </div>
+  <div id="o-partage"></div>
+</div></section>
+<section id="view-quiz" class="bande hidden" style="padding-top:40px"><div class="wrap quiz" id="quiz-zone"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav class="pied-nav" aria-label="Pages du site"><a href="#inscrire">Inscrire ma plante</a><a href="#offrir">Offrir une bouture</a><a href="#donner">Boutures à donner</a><a href="#registre">Familles</a><a href="#ecrire">M'écrire</a><a href="#journal">Journal</a><a href="#recre">La récré</a><a href="#questions">FAQ</a></nav>
+  <p><span data-name>Nos racines communes</span> est un projet sans but lucratif. Les plantes appartiennent à celles et ceux qui les soignent, et à celles et ceux qui les recevront ensuite.</p>
+  <p class="confidentialite">Confidentialité : seuls le nom de la plante, sa ville, sa date de naissance, ton prénom et ton petit mot sont publics. Ton e-mail n'est jamais affiché ni partagé ; il sert seulement à t'envoyer des nouvelles de ta plante, et chaque message permet de se désabonner. Pour retirer une plante, écris-moi. Les noms et les mots blessants, offensants ou racistes sont modifiés ou retirés.</p>
+</div></footer>
+
+<div id="attente-inscription" class="hidden" role="status" aria-live="polite"><div><span class="rond-attente" aria-hidden="true"></span><p id="attente-msg"></p></div></div>
+<div id="barre-chargement" aria-hidden="true"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
