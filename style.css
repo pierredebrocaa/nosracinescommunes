@@ -706,21 +706,13 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .lien-court{margin:6px 0 16px;font-size:17px;color:var(--feuille);word-break:break-all}
 .nom-a-donner span.main{display:inline;font-size:1.35em;color:var(--feuille);margin:0;line-height:1}
 
-/* objectif commun : la photo de famille se colore par le bas, comme l'eau qui monte dans un verre */
-@property --pc{syntax:'<number>';inherits:true;initial-value:0}
-.photo-objectif{margin:8px auto 34px;text-align:center;--pc:0}
-.photo-objectif .peinture{position:relative;width:min(460px,80%);margin:0 auto}
-.photo-objectif img{display:block;width:100%;height:auto}
-.photo-objectif .gris{filter:grayscale(1) contrast(1.08) brightness(1.05);opacity:.55}
-.photo-objectif .couleur{position:absolute;inset:0;
-  -webkit-mask-image:linear-gradient(to top,#000 calc(var(--pc) * 1% - 5%),transparent calc(var(--pc) * 1% + 5%));
-          mask-image:linear-gradient(to top,#000 calc(var(--pc) * 1% - 5%),transparent calc(var(--pc) * 1% + 5%))}
-.photo-objectif{transition:--pc 2.4s cubic-bezier(.23,1,.32,1)}
-@media (prefers-reduced-motion: reduce){.photo-objectif{transition:none}}
-.photo-objectif figcaption{margin-top:14px;display:flex;flex-direction:column;gap:2px}
-.objectif-titre{font-family:var(--titre);font-size:19px;color:var(--texte)}
-.objectif-ligne{font-size:16px;color:var(--texte2)}
-.objectif-ligne .main{font-size:28px;color:var(--feuille);vertical-align:-3px;margin:0 2px}
+/* objectif commun : barre simple */
+.objectif{max-width:520px;margin:6px auto 36px}
+.objectif-haut{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--texte2);margin-bottom:8px}
+.objectif-haut b{color:var(--texte);font-weight:600;white-space:nowrap}
+.barre{height:10px;border-radius:999px;background:#e3e8e1;overflow:hidden}
+.barre span{display:block;height:100%;border-radius:inherit;background:var(--vert)}
+.objectif-bas{margin:8px 0 0;font-size:14px;color:var(--texte2);text-align:right}
 
 /* vignette dans Boutures à donner */
 .vignette{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;align-self:center;background:#f2f4f1}
@@ -755,5 +747,5 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .cerne .cernes{width:auto;height:84px}
 .cerne .cernes text{font-family:Kalam,cursive;font-size:22px}
 .cerne figcaption{font-size:14px;color:var(--texte2)}
-.photo-objectif img{mix-blend-mode:multiply}
 .partage-pastille{margin-right:8px}
+.objectif-haut span{flex:1 1 auto}.objectif-haut b{flex:none}

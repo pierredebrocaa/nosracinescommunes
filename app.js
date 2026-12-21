@@ -227,27 +227,15 @@ function renderExemple() {
   box.classList.remove('hidden');
 }
 
-/* ─── objectif commun : la photo de famille se colore à mesure que les boutures sont offertes ─── */
+/* ─── objectif commun : une barre simple ─── */
 function renderObjectif() {
-  const o = CFG.objectif, box = $('#objectif'), txt = $('#objectif-texte');
-  if (!o || !o.nombre) { box.style.setProperty('--pc', 100); txt.classList.add('hidden'); return; }
-  const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100), fini = n >= o.nombre;
-  txt.classList.remove('hidden');
-  txt.innerHTML = `<span class="objectif-titre">Notre objectif commun&nbsp;: ${o.nombre} boutures offertes ${esc(o.quand || '')}.</span>
-    <span class="objectif-ligne">${fini ? `<span class="main">${n}</span> boutures offertes&nbsp;: objectif atteint, merci à toutes et à tous&nbsp;!`
-      : `La photo de famille se colore à chaque bouture offerte&nbsp;: <span class="main">${n}</span> sur ${o.nombre}.`}</span>`;
-  box.setAttribute('aria-label', `${n} boutures offertes sur ${o.nombre}`);
-  // la couleur monte une seule fois, quand on voit la photo pour la première fois
-  if (box.dataset.vu || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { box.style.setProperty('--pc', pc.toFixed(1)); box.dataset.vu = '1'; return; }
-  box.dataset.cible = pc.toFixed(1);
-  if (box.dataset.observe) return;
-  box.dataset.observe = '1';
-  const io = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return;
-    io.disconnect(); box.dataset.vu = '1';
-    requestAnimationFrame(() => box.style.setProperty('--pc', box.dataset.cible));
-  }, { threshold: .35 });
-  io.observe(box);
+  const o = CFG.objectif, box = $('#objectif');
+  if (!o || !o.nombre) { box.classList.add('hidden'); return; }
+  const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100);
+  box.classList.remove('hidden');
+  box.innerHTML = `<div class="objectif-haut"><span>Objectif commun&nbsp;: ${o.nombre} boutures offertes ${esc(o.quand || '')}</span><b>${n}&nbsp;/&nbsp;${o.nombre}</b></div>
+    <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="${o.nombre}" aria-valuenow="${n}" aria-label="Boutures offertes"><span style="width:${Math.max(pc, 2).toFixed(1)}%"></span></div>
+    <p class="objectif-bas">${n >= o.nombre ? 'Objectif atteint, merci à toutes et à tous&nbsp;!' : `Encore ${o.nombre - n} ${o.nombre - n > 1 ? 'boutures' : 'bouture'}, et on y est.`}</p>`;
 }
 
 /* ─── boutures à donner ─── */
@@ -828,7 +816,7 @@ function renderPlant(code) {
       ${(() => { const nv = (S.nouvelles[p.code] || []).find(x => x.photo), im = imageDe(p);
         const src = im.photo ? im.src : nv ? imageUrl(nv.photo) : ''; return src ? `<div class="portrait"><img src="${esc(src)}" alt="Photo de ${esc(p.nom)}"></div>` : ''; })()}
       <div><h1>${esc(p.nom)}</h1>${p.message ? `<p class="mot">« ${esc(p.message)} »</p>` : ''}
-        ${medaillesFiche(p)}</div>
+        ${(() => { const m = medailles(p).filter(x => x[0] !== ''); return m.length ? `<p class="chiffres-fiche">${m.map(x => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''; })()}</div>
       <div class="etiq"><div class="titre">Famille de ${esc(root.nom)}</div><dl>
         <dt>Nom</dt><dd class="main">${esc(p.nom)}</dd>
         <dt>Espèce</dt><dd>${esc(root.espece)}</dd>

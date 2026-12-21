@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,800;1,9..144,400&family=Figtree:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612211432">
+<link rel="stylesheet" href="style.css?v=202612211437">
 </head>
 <body>
 <div id="demo" class="demo hidden">Aperçu : les plantes et articles présentés ici sont imaginaires.</div>
@@ -74,10 +74,8 @@
   <section class="bande gris" id="registre-section"><div class="wrap">
     <div class="centre"><h2>Les familles.</h2>
     <p class="pale" style="font-size:19px">Chaque plante mère ouvre une famille. Touche un nom pour la voir.</p></div>
-    <figure class="photo-objectif" id="objectif">
-      <div class="peinture"><img class="gris" src="dessins/photo-plantes.webp" srcset="dessins/photo-plantes-m.webp 700w, dessins/photo-plantes.webp 879w" sizes="(max-width: 700px) 80vw, 460px" alt="" width="879" height="706" loading="lazy"><img class="couleur" src="dessins/photo-plantes.webp" srcset="dessins/photo-plantes-m.webp 700w, dessins/photo-plantes.webp 879w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : un photographe sous son drap noir fait poser un groupe de plantes en pots : « Ne bougez plus ! Cheeeese… », la photo de famille" width="879" height="706" loading="lazy"></div>
-      <figcaption id="objectif-texte" class="hidden"></figcaption>
-    </figure>
+    <img class="illus" src="dessins/photo-plantes.webp" srcset="dessins/photo-plantes-m.webp 700w, dessins/photo-plantes.webp 879w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : un photographe sous son drap noir fait poser un groupe de plantes en pots : « Ne bougez plus ! Cheeeese… », la photo de famille" width="879" height="706" loading="lazy">
+    <div class="objectif hidden" id="objectif"></div>
     <div class="registre-cadre">
       <div class="cherche"><label for="cherche" class="sr">Chercher une plante</label>
         <input id="cherche" type="search" placeholder="Chercher une plante par son nom" autocomplete="off">
@@ -273,8 +271,8 @@
 <div id="attente-inscription" class="hidden" role="status" aria-live="polite"><div><span class="rond-attente" aria-hidden="true"></span><p id="attente-msg"></p></div></div>
 <div id="barre-chargement" aria-hidden="true"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="config.js?v=202612211432"></script>
-<script src="quiz.js?v=202612211432"></script>
-<script src="app.js?v=202612211432"></script>
+<script src="config.js?v=202612211437"></script>
+<script src="quiz.js?v=202612211437"></script>
+<script src="app.js?v=202612211437"></script>
 </body>
 </html>
