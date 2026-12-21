@@ -227,41 +227,27 @@ function renderExemple() {
   box.classList.remove('hidden');
 }
 
-/* ─── objectif commun : une tige qui pousse, une feuille tous les 10 % ─── */
-const TIGE = 'M8 44 C 90 30, 170 52, 260 40 S 420 26, 500 38 S 580 44, 592 34';
+/* ─── objectif commun : la photo de famille se colore à mesure que les boutures sont offertes ─── */
 function renderObjectif() {
-  const o = CFG.objectif, box = $('#objectif');
-  if (!o || !o.nombre) { box.classList.add('hidden'); return; }
+  const o = CFG.objectif, box = $('#objectif'), txt = $('#objectif-texte');
+  if (!o || !o.nombre) { box.style.setProperty('--pc', 100); txt.classList.add('hidden'); return; }
   const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100), fini = n >= o.nombre;
-  box.classList.remove('hidden');
-  box.innerHTML = `<p class="objectif-titre">Notre objectif commun&nbsp;: <b>${o.nombre} boutures offertes</b> ${esc(o.quand || '')}.</p>
-    <svg class="tige-objectif" viewBox="0 0 600 70" role="img" aria-label="${n} boutures offertes sur ${o.nombre}">
-      <path class="tige-fond" d="${TIGE}" pathLength="100"/>
-      <path class="tige-pleine" d="${TIGE}" pathLength="100" style="--pc:${pc.toFixed(1)}"/>
-      <g class="feuilles"></g>
-    </svg>
-    <p class="objectif-chiffre"><span class="main">${n}</span> ${fini ? `boutures offertes&nbsp;: objectif atteint, merci à toutes et à tous&nbsp;!` : `${n > 1 ? 'boutures offertes' : 'bouture offerte'} pour l'instant. Encore ${o.nombre - n}, et on y est.`}</p>`;
-  // une feuille tous les 10 %, posée sur la tige, alternée haut / bas ; pleine si la tige l'a atteinte
-  const svg = box.querySelector('svg'), path = svg.querySelector('.tige-fond'), g = svg.querySelector('.feuilles');
-  const L = path.getTotalLength();
-  let html = '';
-  for (let i = 1; i <= 10; i++) {
-    const t = i / 10, p1 = path.getPointAtLength(L * t * .98), p0 = path.getPointAtLength(L * Math.max(0, t * .98 - .01));
-    const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI + (i % 2 ? -38 : 38);
-    const pleine = pc >= t * 100 - .001;
-    html += `<path class="feuille${pleine ? ' pleine' : ''}" style="--i:${i}" transform="translate(${p1.x.toFixed(1)} ${p1.y.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M0 0 C 5 -7, 16 -7, 21 0 C 16 7, 5 7, 0 0 Z"/>`;
-  }
-  g.innerHTML = html;
-  // la tige pousse une seule fois, quand on la voit pour la première fois
-  if (!box.dataset.vu && 'IntersectionObserver' in window) {
-    box.dataset.vu = '1';
-    const io = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
-      io.disconnect(); box.classList.add('pousse');
-      setTimeout(() => box.classList.remove('pousse'), 3000);
-    }, { threshold: .4 });
-    io.observe(box);
-  }
+  txt.classList.remove('hidden');
+  txt.innerHTML = `<span class="objectif-titre">Notre objectif commun&nbsp;: ${o.nombre} boutures offertes ${esc(o.quand || '')}.</span>
+    <span class="objectif-ligne">${fini ? `<span class="main">${n}</span> boutures offertes&nbsp;: objectif atteint, merci à toutes et à tous&nbsp;!`
+      : `La photo de famille se colore à chaque bouture offerte&nbsp;: <span class="main">${n}</span> sur ${o.nombre}.`}</span>`;
+  box.setAttribute('aria-label', `${n} boutures offertes sur ${o.nombre}`);
+  // la couleur monte une seule fois, quand on voit la photo pour la première fois
+  if (box.dataset.vu || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { box.style.setProperty('--pc', pc.toFixed(1)); box.dataset.vu = '1'; return; }
+  box.dataset.cible = pc.toFixed(1);
+  if (box.dataset.observe) return;
+  box.dataset.observe = '1';
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); box.dataset.vu = '1';
+    requestAnimationFrame(() => box.style.setProperty('--pc', box.dataset.cible));
+  }, { threshold: .35 });
+  io.observe(box);
 }
 
 /* ─── boutures à donner ─── */
