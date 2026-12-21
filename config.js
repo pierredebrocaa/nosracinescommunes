@@ -6,7 +6,7 @@ window.GIONO_CONFIG = {
   // Adresse publique du site (sans https://), utilisée sur les étiquettes
   siteUrl: "nosracinescommunes.fr",
   // Objectif commun affiché sur l'accueil : nombre de boutures offertes (plantes inscrites avec une plante d'origine)
-  objectif: { nombre: 50, quand: "d'ici le printemps" },
+  objectif: { nombre: 100, quand: "d'ici le printemps" },
 
   // URL de l'application Web Google Apps Script (Déployer > Application Web).
   // Laisse vide pour voir le site en mode aperçu, avec des plantes imaginaires.

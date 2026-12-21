@@ -231,11 +231,20 @@ function renderExemple() {
 function renderObjectif() {
   const o = CFG.objectif, box = $('#objectif');
   if (!o || !o.nombre) { box.classList.add('hidden'); return; }
-  const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100);
+  const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100), reste = o.nombre - n;
+  const der = [...S.all].filter(p => p.parent).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   box.classList.remove('hidden');
-  box.innerHTML = `<div class="objectif-haut"><span>Objectif commun&nbsp;: ${o.nombre} boutures offertes ${esc(o.quand || '')}</span><b>${n}&nbsp;/&nbsp;${o.nombre}</b></div>
-    <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="${o.nombre}" aria-valuenow="${n}" aria-label="Boutures offertes"><span style="width:${Math.max(pc, 2).toFixed(1)}%"></span></div>
-    <p class="objectif-bas">${n >= o.nombre ? 'Objectif atteint, merci à toutes et à tous&nbsp;!' : `Encore ${o.nombre - n} ${o.nombre - n > 1 ? 'boutures' : 'bouture'}, et on y est.`}</p>`;
+  box.innerHTML = `<div class="objectif-haut"><span>Le défi&nbsp;: ${o.nombre} boutures offertes ${esc(o.quand || '')}</span><b><span class="obj-n">${n}</span>&nbsp;/&nbsp;${o.nombre}</b></div>
+    <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="${o.nombre}" aria-valuenow="${n}" aria-label="Boutures offertes"><span class="barre-plein"></span><img class="barre-coureurs" src="dessins/perso-courent.png" alt=""></div>
+    <p class="objectif-bas">${reste <= 0 ? 'Défi relevé, merci à toutes et à tous&nbsp;!' : `Encore ${reste} ${reste > 1 ? 'boutures' : 'bouture'}.`}${der ? ` Dernière arrivée&nbsp;: <a href="#plante-${der.code}"><span class="main">${esc(der.nom)}</span></a> à ${esc(der.ville || '')}, ${ilYa(der.date)}.` : ''}</p>`;
+  const plein = box.querySelector('.barre-plein'), cour = box.querySelector('.barre-coureurs'), num = box.querySelector('.obj-n');
+  const fin = Math.max(pc, 2).toFixed(1) + '%';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || box.dataset.vu) { plein.style.width = fin; cour.style.left = fin; return; }
+  box.dataset.vu = '1';
+  requestAnimationFrame(() => requestAnimationFrame(() => { plein.style.width = fin; cour.style.left = fin; }));
+  const t0 = performance.now(), d = 1600;
+  const pas = t => { const x = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - x, 3); num.textContent = Math.round(n * e); if (x < 1) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas);
 }
 
 /* ─── boutures à donner ─── */

@@ -763,3 +763,15 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .btn-perso:hover .perso-img{transform:rotate(7deg) translateY(-2px)}
 .btn-perso:hover .perso-img.large{transform:translateX(4px)}
 @media (prefers-reduced-motion: reduce){.btn-perso .perso-img{transition:none}.btn-perso:hover .perso-img{transform:none}}
+
+/* défi en haut : barre qui se remplit, les petits coureurs au bout */
+.hero .objectif{max-width:560px;margin:26px auto 8px}
+.objectif-haut{font-size:16px}
+.objectif-haut b{font-size:20px;color:var(--vert);font-variant-numeric:tabular-nums}
+.barre{position:relative;height:12px;overflow:visible;margin-top:30px}
+.barre-plein{display:block;width:0;height:100%;border-radius:999px;background:var(--vert);transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.barre-coureurs{position:absolute;left:0;bottom:6px;width:54px;height:auto;transform:translateX(-62%);transition:left 1.6s cubic-bezier(.22,1,.36,1);animation:trotte .45s ease-in-out 5 alternate;pointer-events:none}
+@keyframes trotte{from{translate:0 0}to{translate:0 -3px}}
+.objectif-bas{text-align:left;font-size:15px}
+.objectif-bas .main{font-size:1.2em}
+@media (prefers-reduced-motion: reduce){.barre-plein,.barre-coureurs{transition:none;animation:none}}
