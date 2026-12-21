@@ -244,7 +244,7 @@ function renderDonner() {
   $('#donner-liste').innerHTML = l.length ? l.map(p => `<li>
       <div class="a-donner-ligne"><img class="vignette${imageDe(p).photo ? '' : ' dessin'}" src="${esc(imageDe(p).src)}" alt="" loading="lazy"><a href="#plante-${p.code}"><span class="main">${esc(p.nom)}</span></a>
         <span class="ou">${esc(rootOf(p).espece || 'plante')}, ${place(p)}</span>
-        <button type="button" class="btn btn-clair btn-petit" data-demande="${p.code}">J'en voudrais une</button></div>
+        <button type="button" class="btn btn-clair btn-petit btn-perso" data-demande="${p.code}"><img class="perso-img" src="dessins/perso-joie.png" alt="">J'en voudrais une</button></div>
       <div class="demande-zone" id="dz-${p.code}"></div></li>`).join('')
     : `<li class="vide">Personne n'a encore de bouture à partager ici. Tu en as une&nbsp;? Sois la première ou le premier.</li>`;
 }
@@ -709,7 +709,7 @@ async function onSubmit(e) {
   const err = $('#err'), btn = $('#submit'), val = id => $('#' + id).value.trim();
   // L'erreur s'affiche sous le champ concerné, et la page y descend : sur téléphone, le champ est souvent hors de l'écran.
   const fail = (m, id) => {
-    err.textContent = m; err.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Inscrire ma plante';
+    err.textContent = m; err.classList.remove('hidden'); btn.disabled = false; btn.querySelector('span').textContent = 'Inscrire ma plante';
     const champ = id && $('#' + id);
     if (champ) {
       const bloc = champ.closest('.champ'), p = document.createElement('p');
@@ -721,7 +721,7 @@ async function onSubmit(e) {
   };
   document.querySelectorAll('.err-champ').forEach(x => x.remove());
   document.querySelectorAll('#f .invalide').forEach(x => { x.classList.remove('invalide'); x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
-  err.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Inscription…';
+  err.classList.add('hidden'); btn.disabled = true; btn.querySelector('span').textContent = 'Inscription…';
   const nom = val('nom');
   if (!nom) return fail('Donne un nom à ta plante.', 'nom');
   if (S.all.some(p => norm(p.nom) === norm(nom))) return fail('Ce nom est déjà pris, choisis-en un autre.', 'nom');
@@ -771,7 +771,7 @@ async function onSubmit(e) {
       setData(S.all);
       setTimeout(() => load(), 4000);
     }
-    btn.disabled = false; btn.textContent = 'Inscrire ma plante';
+    btn.disabled = false; btn.querySelector('span').textContent = 'Inscrire ma plante';
     S.welcome = res.code; S.welcomeMail = !!email;
     location.hash = 'plante-' + res.code;
   } catch (x) {
@@ -825,7 +825,7 @@ function renderPlant(code) {
         ${p.pseudo ? `<dt>Soignée par</dt><dd>${esc(p.pseudo)}</dd>` : ''}</dl></div>
     </div>
     ${p.donne ? `<div class="a-donner-fiche"><p><b>${esc(p.nom)} a des boutures à donner.</b> Tu en voudrais une&nbsp;?</p>
-      <button type="button" class="btn" data-demande="${p.code}">J'en voudrais une</button><div class="demande-zone" id="dz-${p.code}"></div></div>` : ''}
+      <button type="button" class="btn btn-perso" data-demande="${p.code}"><img class="perso-img pastille" src="dessins/perso-joie.png" alt="">J'en voudrais une</button><div class="demande-zone" id="dz-${p.code}"></div></div>` : ''}
     ${offrirHTML(p, link, `Offrir une bouture de <span class="main" style="color:var(--feuille)">${esc(p.nom)}</span>.`)}
     <div class="section-fiche">
       <h2>Sa famille.</h2>
@@ -858,18 +858,18 @@ function offrirHTML(p, link, titre) {
       <p class="nom-a-donner">Dis-lui le nom de ta plante&nbsp;: <span class="main">${esc(p.nom)}</span>. C'est ce nom qui rattache sa bouture à la famille. Le plus simple, c'est de lui envoyer le lien&nbsp;:</p>
       <p class="lien-court">${esc(link.replace(/^https?:\/\//, ''))}</p>
       <div class="partage">
-        <button class="btn" type="button" data-envoyer>Envoyer le lien</button>
+        <button class="btn btn-perso" type="button" data-envoyer><img class="perso-img pastille" src="dessins/perso-porte.png" alt=""><span>Envoyer le lien</span></button>
         <button class="btn btn-clair" type="button" data-copier><span>Copier le lien</span></button>
       </div>
       ${groupeHTML(p, link)}
-      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair" href="#etiquette-${p.code}">Imprimer le carton</a></div>${miniCarton(p)}</div>
+      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair btn-perso" href="#etiquette-${p.code}"><img class="perso-img" src="dessins/perso-carton.png" alt="">Imprimer le carton</a></div>${miniCarton(p)}</div>
     </div>`;
 }
 function brancherOffrir(box, p, link) {
   const env = box.querySelector('[data-envoyer]');
   if (navigator.share) env.onclick = () => navigator.share({ title: 'Une bouture de ' + p.nom, text: msgDon(p, ''), url: link }).catch(() => {});
   else {
-    env.textContent = 'Envoyer par e-mail';
+    env.querySelector('span').textContent = 'Envoyer par e-mail';
     env.onclick = () => { location.href = 'mailto:?subject=' + encodeURIComponent('Une bouture de ' + p.nom + ' pour toi') + '&body=' + encodeURIComponent(msgDon(p, link)); };
   }
   copierLien(box.querySelector('[data-copier]'), link);

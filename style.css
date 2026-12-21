@@ -751,10 +751,11 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .objectif-haut span{flex:1 1 auto}.objectif-haut b{flex:none}
 
 /* Petits bonshommes de Pierre dans les boutons */
-.btn-perso{gap:12px;padding-left:18px}
-.btn-perso img{display:block;height:auto;flex:none;margin:-10px 0;transition:transform .25s var(--ease-out)}
-.btn-perso .perso-saute{width:42px;background:#fff;border-radius:50%;padding:3px}
-.btn-perso .perso-courent{width:56px}
-.btn-perso:hover .perso-saute{transform:rotate(8deg) translateY(-2px)}
-.btn-perso:hover .perso-courent{transform:translateX(4px)}
-@media (prefers-reduced-motion: reduce){.btn-perso img{transition:none}.btn-perso:hover img{transform:none}}
+.btn-perso{gap:10px;padding-left:16px}
+.btn-perso .perso-img{display:block;height:34px;width:auto;flex:none;margin:-8px 0;transition:transform .25s var(--ease-out)}
+.btn-perso .perso-img.large{height:32px}
+.btn-perso .perso-img.pastille{height:40px;width:40px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}
+.btn-petit.btn-perso .perso-img{height:28px}
+.btn-perso:hover .perso-img{transform:rotate(7deg) translateY(-2px)}
+.btn-perso:hover .perso-img.large{transform:translateX(4px)}
+@media (prefers-reduced-motion: reduce){.btn-perso .perso-img{transition:none}.btn-perso:hover .perso-img{transform:none}}
