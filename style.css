@@ -759,3 +759,4 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .btn:focus-visible{outline:2px dashed #1d211c;outline-offset:4px}
 .bonhomme-pot{display:block;width:104px;height:auto;margin:0 auto 4px}
 .btn-grand{padding:19px 36px 16px;min-height:62px}
+@media(max-width:620px){header nav a.nav-cta{background:url(dessins/btn-vert.png) center/100% 100% no-repeat;color:#1d211c;border-radius:0;padding:8px 18px 6px;font:400 19px/1.1 "Patrick Hand",Kalam,cursive}}
