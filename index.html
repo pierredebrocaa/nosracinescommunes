@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,800;1,9..144,400&family=Figtree:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612211545">
+<link rel="stylesheet" href="style.css?v=202612211604">
 </head>
 <body>
 <div id="demo" class="demo hidden">Aperçu : les plantes et articles présentés ici sont imaginaires.</div>
@@ -48,8 +48,8 @@
       <li>Un fil vert les relie sur la carte. Et ça recommence.</li>
     </ol>
     <div class="actions-accueil">
-      <span class="perso"><a class="btn btn-grand" href="#inscrire">Inscrire ma plante</a><img class="perso-saute" src="dessins/perso-saute.png" alt="" width="74" height="72"></span>
-      <span class="perso"><a class="btn btn-grand btn-clair" href="#donner">Voir les boutures à donner</a><img class="perso-courent" src="dessins/perso-courent.png" alt="" width="84" height="48"></span>
+      <a class="btn btn-grand btn-perso" href="#inscrire"><img class="perso-saute" src="dessins/perso-saute.png" alt="" width="42" height="41">Inscrire ma plante</a>
+      <a class="btn btn-grand btn-clair btn-perso" href="#donner"><img class="perso-courent" src="dessins/perso-courent.png" alt="" width="56" height="32">Voir les boutures à donner</a>
     </div>
     <p class="commun">Ici, rien ne se vend&nbsp;: une bouture s'offre, ou s'échange contre une autre.</p>
     <p class="compte" id="compte"></p>
@@ -271,8 +271,8 @@
 <div id="attente-inscription" class="hidden" role="status" aria-live="polite"><div><span class="rond-attente" aria-hidden="true"></span><p id="attente-msg"></p></div></div>
 <div id="barre-chargement" aria-hidden="true"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="config.js?v=202612211545"></script>
-<script src="quiz.js?v=202612211545"></script>
-<script src="app.js?v=202612211545"></script>
+<script src="config.js?v=202612211604"></script>
+<script src="quiz.js?v=202612211604"></script>
+<script src="app.js?v=202612211604"></script>
 </body>
 </html>

@@ -750,15 +750,11 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .partage-pastille{margin-right:8px}
 .objectif-haut span{flex:1 1 auto}.objectif-haut b{flex:none}
 
-/* Petits bonshommes de Pierre autour des boutons */
-.perso{position:relative;display:inline-flex}
-.perso>img{position:absolute;pointer-events:none;height:auto;transition:transform .25s var(--ease-out)}
-.perso-saute{width:74px;left:-60px;top:-30px}
-.perso:hover .perso-saute{transform:translate(4px,-3px) rotate(4deg)}
-.perso-courent{width:84px;left:22px;top:-27px}
-.perso:hover .perso-courent{transform:translateX(10px)}
-@media(max-width:600px){.perso{width:100%}.perso .btn{width:100%}.perso-saute{width:58px;left:-8px;top:-46px}.perso-courent{width:72px;left:16px;top:-23px}}
-@media (prefers-reduced-motion: reduce){.perso>img{transition:none}.perso:hover>img{transform:none}}
-.actions-accueil{margin-top:46px;row-gap:40px}
-.perso-courent{top:-38px}
-@media(max-width:600px){.actions-accueil{margin-top:64px}.perso-courent{top:-33px}}
+/* Petits bonshommes de Pierre dans les boutons */
+.btn-perso{gap:12px;padding-left:18px}
+.btn-perso img{display:block;height:auto;flex:none;margin:-10px 0;transition:transform .25s var(--ease-out)}
+.btn-perso .perso-saute{width:42px;background:#fff;border-radius:50%;padding:3px}
+.btn-perso .perso-courent{width:56px}
+.btn-perso:hover .perso-saute{transform:rotate(8deg) translateY(-2px)}
+.btn-perso:hover .perso-courent{transform:translateX(4px)}
+@media (prefers-reduced-motion: reduce){.btn-perso img{transition:none}.btn-perso:hover img{transform:none}}
