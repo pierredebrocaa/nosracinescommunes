@@ -214,19 +214,56 @@ function renderExemple() {
   const fam = r ? S.all.filter(p => p.lignee === r.code && p !== r) : [];
   if (!fam.length) { box.classList.add('hidden'); return; }
   const loin = fam.reduce((x, p) => kmEntre(r, p) > kmEntre(r, x) ? p : x, fam[0]), km = Math.round(kmEntre(r, loin) / 10) * 10;
-  box.innerHTML = `Par exemple, <a href="#plante-${r.code}"><span class="main">${esc(r.nom)}</span></a>, ${r.espece ? 'un ' + esc(r.espece.toLowerCase()) : 'une plante'} de ${esc(r.ville)}&nbsp;: sa famille compte déjà ${plural(fam.length, 'bouture')}${km >= 30 ? `, jusqu'à ${esc(loin.ville)}, à ${km} km` : ''}.`;
+  box.innerHTML = `<a href="#plante-${r.code}"><span class="main">${esc(r.nom)}</span></a>, ${r.espece ? 'un ' + esc(r.espece.toLowerCase()) : 'une plante'} de ${esc(r.ville)}, a déjà ${fam.length > 1 ? fam.length + ' boutures qui poussent ailleurs' : 'une bouture qui pousse ailleurs'}${km >= 30 ? `. La plus lointaine vit à ${esc(loin.ville)}, à ${km} km` : ''}.`;
   box.classList.remove('hidden');
+}
+
+/* ─── objectif commun : une tige qui pousse, une feuille tous les 10 % ─── */
+const TIGE = 'M8 44 C 90 30, 170 52, 260 40 S 420 26, 500 38 S 580 44, 592 34';
+function renderObjectif() {
+  const o = CFG.objectif, box = $('#objectif');
+  if (!o || !o.nombre) { box.classList.add('hidden'); return; }
+  const n = S.all.filter(p => p.parent).length, pc = Math.min(100, n / o.nombre * 100), fini = n >= o.nombre;
+  box.classList.remove('hidden');
+  box.innerHTML = `<p class="objectif-titre">Notre objectif commun&nbsp;: <b>${o.nombre} boutures offertes</b> ${esc(o.quand || '')}.</p>
+    <svg class="tige-objectif" viewBox="0 0 600 70" role="img" aria-label="${n} boutures offertes sur ${o.nombre}">
+      <path class="tige-fond" d="${TIGE}" pathLength="100"/>
+      <path class="tige-pleine" d="${TIGE}" pathLength="100" style="--pc:${pc.toFixed(1)}"/>
+      <g class="feuilles"></g>
+    </svg>
+    <p class="objectif-chiffre"><span class="main">${n}</span> ${fini ? `boutures offertes&nbsp;: objectif atteint, merci à toutes et à tous&nbsp;!` : `${n > 1 ? 'boutures offertes' : 'bouture offerte'} pour l'instant. Encore ${o.nombre - n}, et on y est.`}</p>`;
+  // une feuille tous les 10 %, posée sur la tige, alternée haut / bas ; pleine si la tige l'a atteinte
+  const svg = box.querySelector('svg'), path = svg.querySelector('.tige-fond'), g = svg.querySelector('.feuilles');
+  const L = path.getTotalLength();
+  let html = '';
+  for (let i = 1; i <= 10; i++) {
+    const t = i / 10, p1 = path.getPointAtLength(L * t * .98), p0 = path.getPointAtLength(L * Math.max(0, t * .98 - .01));
+    const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI + (i % 2 ? -38 : 38);
+    const pleine = pc >= t * 100 - .001;
+    html += `<path class="feuille${pleine ? ' pleine' : ''}" style="--i:${i}" transform="translate(${p1.x.toFixed(1)} ${p1.y.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M0 0 C 5 -7, 16 -7, 21 0 C 16 7, 5 7, 0 0 Z"/>`;
+  }
+  g.innerHTML = html;
+  // la tige pousse une seule fois, quand on la voit pour la première fois
+  if (!box.dataset.vu && 'IntersectionObserver' in window) {
+    box.dataset.vu = '1';
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); box.classList.add('pousse');
+      setTimeout(() => box.classList.remove('pousse'), 3000);
+    }, { threshold: .4 });
+    io.observe(box);
+  }
 }
 
 /* ─── boutures à donner ─── */
 function renderDonner() {
   const l = S.all.filter(p => p.donne).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   $('#donner-liste').innerHTML = l.length ? l.map(p => `<li>
-      <div class="a-donner-ligne"><a href="#plante-${p.code}"><span class="main">${esc(p.nom)}</span></a>
+      <div class="a-donner-ligne"><img class="vignette${imageDe(p).photo ? '' : ' dessin'}" src="${esc(imageDe(p).src)}" alt="" loading="lazy"><a href="#plante-${p.code}"><span class="main">${esc(p.nom)}</span></a>
         <span class="ou">${esc(rootOf(p).espece || 'plante')}, ${place(p)}</span>
         <button type="button" class="btn btn-clair btn-petit" data-demande="${p.code}">J'en voudrais une</button></div>
       <div class="demande-zone" id="dz-${p.code}"></div></li>`).join('')
-    : `<li class="vide">Pas encore de boutures signalées. Tu en as en trop&nbsp;? Sois la première ou le premier.</li>`;
+    : `<li class="vide">Personne n'a encore de bouture à partager ici. Tu en as une&nbsp;? Sois la première ou le premier.</li>`;
 }
 // Le petit formulaire « J'en voudrais une », ouvert sous le bouton.
 function ouvrirDemande(code) {
@@ -307,7 +344,7 @@ function renderHome() {
   show('#view-home');
   const villes = new Set(S.all.map(p => p.ville + '|' + p.pays)).size;
   $('#compte').textContent = `${plural(S.all.length, 'plante')} ${S.all.length > 1 ? 'inscrites' : 'inscrite'} dans ${plural(villes, 'ville')}, en ${plural(S.roots.length, 'famille')}.`;
-  renderExemple(); renderDonner();
+  renderExemple(); renderDonner(); renderObjectif();
   $('#filtres').innerHTML = S.roots.length > 1
     ? `<button data-f="" aria-pressed="${!S.filter}">Toutes les familles</button>` +
       famillesTriees().map(r => `<button data-f="${r.code}" aria-pressed="${S.filter === r.code}"><i style="background:${S.color[r.code]}"></i>${esc(r.nom)}</button>`).join('')
@@ -349,7 +386,8 @@ function renderLignees(toutes) {
     const chiffres = f.length > 1 ? `${plural(f.length, 'plante')} · ${plural(gen, 'génération')} · ${plural(villes, 'ville')}` : '';
     const recentes = f.filter(p => p !== r).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const apercu = recentes.length ? `<span class="apercu">${recentes.slice(0, 4).map(p => `<span class="petit-nom">${esc(p.nom)}</span>`).join(', ')}${recentes.length > 4 ? ` et ${plural(recentes.length - 4, 'autre')}` : ''}</span>` : '';
-    return `<li><a href="#plante-${r.code}"><span class="main">${esc(r.nom)}</span>${neuf(r) ? '<span class="du-neuf">du nouveau</span>' : ''}<span class="ou">${esc(r.espece)}, ${place(r)}</span>` +
+    const partage = f.some(p => p.donne) ? '<span class="du-neuf partage-pastille">boutures à partager</span>' : '';
+    return `<li><a href="#plante-${r.code}"><span class="main">${esc(r.nom)}</span>${neuf(r) ? '<span class="du-neuf">du nouveau</span>' : ''}${partage}<span class="ou">${esc(r.espece)}, ${place(r)}</span>` +
       (chiffres ? `<span class="chiffres">${chiffres}</span>${apercu}` : ATTENTE(r)) + `</a></li>`;
   };
   const triees = famillesTriees(), liste = toutes ? triees : triees.slice(0, LIGNEES_VISIBLES);
@@ -1094,7 +1132,7 @@ function renderOffrir() {
   inp.oninput = () => {
     const q = norm(inp.value);
     if (!q) { res.innerHTML = ''; return; }
-    const l = S.all.filter(p => norm(p.nom).includes(q) || norm(p.ville).includes(q)).slice(0, 6);
+    const l = S.all.filter(p => norm(p.nom).includes(q)).slice(0, 6);
     res.innerHTML = l.length ? l.map(p => `<li><button type="button" data-c="${p.code}"><span class="main">${esc(p.nom)}</span> <span class="pale">${esc(p.ville || '')}</span></button></li>`).join('')
       : '<li class="pale" style="padding:10px 4px">Aucune plante à ce nom. Vérifie l\'orthographe, ou ajoute-la d\'abord.</li>';
   };

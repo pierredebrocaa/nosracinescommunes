@@ -40,18 +40,19 @@
       <div class="dessin"><img class="fond" src="dessins/immeuble-partage.webp" srcset="dessins/immeuble-partage-m.webp 760w, dessins/immeuble-partage.webp 1350w" sizes="(max-width: 700px) 55vw, 1000px" alt="Dessin de Pierre : dans un immeuble parisien, une voisine fait descendre une plante en pot au bout d'une ficelle jusqu'au balcon du dessous, sous le regard des autres voisins" width="1350" height="1090"><img class="ballon" src="dessins/ballon.webp" alt="" width="36" height="54">
       </div>
     </div>
-    <p class="soustitre">Tu as une plante qui fait des boutures&nbsp;? <span style="white-space:nowrap">Offre-en une</span>, et suis sur la carte jusqu'où elle voyage.</p>
+    <p class="soustitre">Une tige dans un verre d'eau, quelques racines, et ta plante peut vivre ailleurs. Offre-la, et suis son voyage sur la carte.</p>
     <p class="exemple hidden" id="exemple"></p>
     <ol class="trois">
-      <li>Tu offres une bouture de ta plante&nbsp;: à une voisine, un ami, quelqu'un sur Leboncoin.</li>
-      <li>La personne l'inscrit ici, avec le nom de ta plante.</li>
-      <li>Un fil les relie sur la carte. Et ça recommence.</li>
+      <li>Tu offres une bouture de ta plante à une voisine, un ami, quelqu'un rencontré sur Leboncoin.</li>
+      <li>Elle l'inscrit ici, avec le nom de ta plante.</li>
+      <li>Un fil vert les relie sur la carte. Et ça recommence.</li>
     </ol>
     <div class="actions-accueil">
       <a class="btn btn-grand" href="#inscrire">Inscrire ma plante</a>
-      <a class="btn btn-grand btn-clair" href="#donner">Trouver une bouture</a>
+      <a class="btn btn-grand btn-clair" href="#donner">Voir les boutures à donner</a>
     </div>
     <p class="commun">Ici, rien ne se vend&nbsp;: une bouture s'offre, ou s'échange contre une autre.</p>
+    <div class="objectif hidden" id="objectif"></div>
     <p class="compte" id="compte"></p>
   </div>
 
@@ -65,10 +66,10 @@
 
   <section class="bande" id="donner"><div class="wrap">
     <div class="centre"><h2>Boutures à donner.</h2>
-    <p class="pale" style="font-size:19px">Ces plantes ont des boutures en trop. Demande-en une&nbsp;: ton mot part par e-mail à la personne qui la soigne.</p></div>
+    <p class="pale" style="font-size:19px">Ces plantes ont des boutures à partager. Envie d'en accueillir une&nbsp;? Écris un petit mot&nbsp;: il part par e-mail à la personne qui la soigne.</p></div>
     <img class="illus" src="dessins/bouture-manteau.webp" srcset="dessins/bouture-manteau-m.webp 600w, dessins/bouture-manteau.webp 912w" sizes="(max-width: 700px) 60vw, 300px" alt="Dessin de Pierre : dans la rue, un homme en imperméable ouvre son manteau rempli de petits pots de boutures devant un passant ravi" width="912" height="885" loading="lazy">
     <ul class="a-donner-liste" id="donner-liste"></ul>
-    <p class="pale centre a-donner-aide">Tu as des boutures en trop&nbsp;? Coche «&nbsp;J'ai des boutures à donner&nbsp;» en inscrivant ta plante, ou avec le lien reçu par e-mail. Ton adresse reste cachée.</p>
+    <p class="pale centre a-donner-aide">Toi aussi, tu as des boutures à partager&nbsp;? Coche «&nbsp;J'ai des boutures à donner&nbsp;» en inscrivant ta plante, ou avec le lien reçu par e-mail. Ton adresse reste cachée.</p>
   </div></section>
 
   <section class="bande gris" id="registre-section"><div class="wrap">
@@ -77,7 +78,7 @@
     <img class="illus" src="dessins/photo-plantes.webp" srcset="dessins/photo-plantes-m.webp 700w, dessins/photo-plantes.webp 879w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : un photographe sous son drap noir fait poser un groupe de plantes en pots : « Ne bougez plus ! Cheeeese… », la photo de famille" width="879" height="706" loading="lazy">
     <div class="registre-cadre">
       <div class="cherche"><label for="cherche" class="sr">Chercher une plante</label>
-        <input id="cherche" type="search" placeholder="Chercher une plante ou une ville" autocomplete="off">
+        <input id="cherche" type="search" placeholder="Chercher une plante par son nom" autocomplete="off">
         <ul id="cherche-res" class="cherche-res"></ul></div>
       <ul class="lignees" id="registre"></ul>
       <p class="centre"><button type="button" class="btn btn-clair hidden" id="toutes">Voir toutes les familles</button></p>
@@ -199,26 +200,38 @@
 </div></section>
 
 <section id="view-faq" class="bande hidden" style="padding-top:40px"><div class="wrap faq">
-  <div class="centre">
+  <div class="centre faq-tete">
     <h1>Questions fréquentes.</h1>
     <p class="chapo">Tout ce qu'il faut savoir avant d'inscrire ou d'offrir une bouture.</p>
   </div>
-      <details><summary>Ma bouture vient d'une plante qui n'est pas sur le site, je fais comment&nbsp;?</summary><p>Inscris-la quand même&nbsp;: dans le formulaire, choisis «&nbsp;Elle ne vient d'aucune plante du site, ou je ne sais pas&nbsp;». Sa famille commencera avec elle. Si sa plante d'origine s'inscrit un jour, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
-      <details><summary>J'ai fait des boutures de ma plante et je les garde, je fais comment&nbsp;?</summary><p>Inscris d'abord ta plante d'origine, puis chaque bouture en indiquant le nom de la plante d'origine à «&nbsp;D'où vient ta plante&nbsp;?&nbsp;». Juste après une inscription, le bouton «&nbsp;Inscrire une bouture de…&nbsp;» le fait pour toi. Si tu as déjà inscrit tes boutures avant leur plante d'origine, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
-      <details><summary>Je veux proposer une bouture à quelqu'un que je ne connais pas.</summary><p>Sur la fiche de ta plante, dans «&nbsp;Offrir une bouture&nbsp;», ouvre «&nbsp;Proposer une bouture dans un groupe&nbsp;»&nbsp;: un message est prêt à copier, avec une image du site à joindre. Pour savoir où le publier, regarde <a href="#questions" data-faq="faq-groupes">où trouver des gens à qui en offrir</a>.</p></details>
-      <details><summary>J'ai offert une bouture, comment la relier à ma plante&nbsp;?</summary><p>Donne-lui le nom de ta plante&nbsp;: c'est lui qui permet de rattacher sa bouture. Le plus simple est de lui envoyer le lien de ta plante, depuis «&nbsp;Offrir une bouture&nbsp;» (WhatsApp, SMS ou e-mail)&nbsp;: le formulaire s'ouvrira avec ta plante déjà indiquée.</p></details>
-      <details><summary>Je peux inscrire n'importe quelle plante&nbsp;?</summary><p>Oui : pothos, monstera, misère, basilic, ciboulette… Toute plante qui se bouture ou se divise peut avoir sa famille.</p></details>
-      <details><summary>C'est vraiment gratuit&nbsp;?</summary><p>Oui. Le site est gratuit, sans publicité et sans but lucratif. Et les boutures ne se vendent pas&nbsp;: elles s'offrent, ou elles s'échangent contre une autre.</p></details>
-      <details><summary>Qu'est-ce qui est visible de moi&nbsp;?</summary><p>Le nom de ta plante, sa ville, sa date de naissance, ton prénom et ton petit mot si tu en mets un. Ton e-mail n'est jamais affiché ni partagé.</p></details>
-      <details><summary>Comment marche «&nbsp;Boutures à donner&nbsp;»&nbsp;?</summary><p>Si ta plante fait plus de boutures que tu n'en as l'usage, coche «&nbsp;J'ai des boutures à donner&nbsp;» en l'inscrivant, ou plus tard avec le lien reçu par e-mail. Elle apparaît alors dans la liste de l'accueil. Quand quelqu'un en demande une, tu reçois son petit mot par e-mail&nbsp;: tu réponds si tu veux, et ton adresse ne lui est donnée qu'à ce moment-là. Plus de boutures&nbsp;? Décoche la case, avec le même lien.</p></details>
-      <details id="faq-groupes"><summary>Où trouver des boutures, ou des gens à qui en offrir&nbsp;?</summary>
+  <div class="faq-groupe">
+    <h2 class="faq-theme">Inscrire sa plante</h2>
+    <details><summary>Ma bouture vient d'une plante qui n'est pas sur le site, je fais comment&nbsp;?</summary><p>Inscris-la quand même&nbsp;: dans le formulaire, choisis «&nbsp;Elle ne vient d'aucune plante du site, ou je ne sais pas&nbsp;». Sa famille commencera avec elle. Si sa plante d'origine s'inscrit un jour, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
+    <details><summary>J'ai fait des boutures de ma plante et je les garde, je fais comment&nbsp;?</summary><p>Inscris d'abord ta plante d'origine, puis chaque bouture en indiquant le nom de la plante d'origine à «&nbsp;D'où vient ta plante&nbsp;?&nbsp;». Juste après une inscription, le bouton «&nbsp;Inscrire une bouture de…&nbsp;» le fait pour toi. Si tu as déjà inscrit tes boutures avant leur plante d'origine, <a href="#ecrire">écris-moi</a> et je les relierai.</p></details>
+    <details><summary>Je peux inscrire n'importe quelle plante&nbsp;?</summary><p>Oui : pothos, monstera, misère, basilic, ciboulette… Toute plante qui se bouture ou se divise peut avoir sa famille.</p></details>
+    <details><summary>Est-ce que je peux choisir n'importe quel nom&nbsp;?</summary><p>Presque : il doit être unique et bienveillant. Les noms blessants, offensants, racistes ou déplacés sont modifiés ou retirés, tout comme les petits mots.</p></details>
+  </div>
+
+  <div class="faq-groupe">
+    <h2 class="faq-theme">Offrir et trouver des boutures</h2>
+    <details><summary>J'ai offert une bouture, comment la relier à ma plante&nbsp;?</summary><p>Donne-lui le nom de ta plante&nbsp;: c'est lui qui permet de rattacher sa bouture. Le plus simple est de lui envoyer le lien de ta plante, depuis «&nbsp;Offrir une bouture&nbsp;» (WhatsApp, SMS ou e-mail)&nbsp;: le formulaire s'ouvrira avec ta plante déjà indiquée.</p></details>
+    <details><summary>Je veux proposer une bouture à quelqu'un que je ne connais pas.</summary><p>Sur la fiche de ta plante, dans «&nbsp;Offrir une bouture&nbsp;», ouvre «&nbsp;Proposer une bouture dans un groupe&nbsp;»&nbsp;: un message est prêt à copier, avec une image du site à joindre. Pour savoir où le publier, regarde <a href="#questions" data-faq="faq-groupes">où trouver des gens à qui en offrir</a>.</p></details>
+    <details><summary>Comment marche «&nbsp;Boutures à donner&nbsp;»&nbsp;?</summary><p>Si tu as des boutures à partager, coche «&nbsp;J'ai des boutures à donner&nbsp;» en l'inscrivant, ou plus tard avec le lien reçu par e-mail. Elle apparaît alors dans la liste de l'accueil. Quand quelqu'un en demande une, tu reçois son petit mot par e-mail&nbsp;: tu réponds si tu veux, et ton adresse ne lui est donnée qu'à ce moment-là. Plus de boutures&nbsp;? Décoche la case, avec le même lien.</p></details>
+    <details id="faq-groupes"><summary>Où trouver des boutures, ou des gens à qui en offrir&nbsp;?</summary>
         <p><b>Sur Leboncoin</b>, dans <i>Maison et jardin &gt; Jardin et plantes</i>, cherche «&nbsp;bouture&nbsp;», «&nbsp;bouture gratuite&nbsp;» ou le nom d'une plante, et trie par distance. Les annonces de dons sont souvent les plus proches de l'esprit du site, et tu peux enregistrer ta recherche pour être prévenu des nouvelles annonces.</p>
         <p><b>Dans les bouturothèques des bibliothèques</b> : de plus en plus de médiathèques ont un coin où l'on dépose et prend librement des boutures. Glisse le petit carton de ta plante dans le pot&nbsp;!</p>
         <p><b>Sur les applications de dons entre voisins</b>, comme Geev, et <b>dans ton immeuble</b>&nbsp;: un mot dans le hall avec le carton du site, ça marche très bien.</p>
         <p><b>Sur Facebook</b>, dans les groupes de troc et de dons de boutures, par exemple <a href="https://www.facebook.com/groups/472272046561386/" target="_blank" rel="noopener">ce groupe</a> et <a href="https://www.facebook.com/groups/218955508691191/" target="_blank" rel="noopener">celui-ci</a>, ou en <a href="https://www.facebook.com/search/groups?q=plantes%20boutures%20graines%20dons%20%C3%A9changes" target="_blank" rel="noopener">cherchant d'autres groupes de boutures</a>.</p></details>
-      <details><summary>Est-ce que je peux choisir n'importe quel nom&nbsp;?</summary><p>Presque : il doit être unique et bienveillant. Les noms blessants, offensants, racistes ou déplacés sont modifiés ou retirés, tout comme les petits mots.</p></details>
-      <details><summary>J'ai perdu le lien de ma plante, comment le retrouver&nbsp;?</summary><p>Il est dans les e-mails que le site t'a envoyés (le mail de bienvenue, par exemple). Tu peux aussi retrouver ta plante en tapant son nom dans «&nbsp;Offrir une bouture&nbsp;». Et si tu ne t'en sors pas, <a href="#ecrire">écris-moi</a>&nbsp;: je te renvoie ton lien.</p></details>
-      <details><summary>Comment modifier ou retirer ma plante&nbsp;?</summary><p><a href="#ecrire">Écris-moi</a>, je m'en occupe.</p></details>
+  </div>
+
+  <div class="faq-groupe">
+    <h2 class="faq-theme">Ta plante et toi</h2>
+    <details><summary>J'ai perdu le lien de ma plante, comment le retrouver&nbsp;?</summary><p>Il est dans les e-mails que le site t'a envoyés (le mail de bienvenue, par exemple). Tu peux aussi retrouver ta plante en tapant son nom dans «&nbsp;Offrir une bouture&nbsp;». Et si tu ne t'en sors pas, <a href="#ecrire">écris-moi</a>&nbsp;: je te renvoie ton lien.</p></details>
+    <details><summary>Comment modifier ou retirer ma plante&nbsp;?</summary><p><a href="#ecrire">Écris-moi</a>, je m'en occupe.</p></details>
+    <details><summary>Qu'est-ce qui est visible de moi&nbsp;?</summary><p>Le nom de ta plante, sa ville, sa date de naissance, ton prénom et ton petit mot si tu en mets un. Ton e-mail n'est jamais affiché ni partagé.</p></details>
+    <details><summary>C'est vraiment gratuit&nbsp;?</summary><p>Oui. Le site est gratuit, sans publicité et sans but lucratif. Et les boutures ne se vendent pas&nbsp;: elles s'offrent, ou elles s'échangent contre une autre.</p></details>
+  </div>
+
   <div class="conseils">
       <h2>Prendre soin de sa bouture.</h2>
       <p>Quelques pages que je trouve claires pour bien démarrer, et une pour l'inspiration :</p>
@@ -228,7 +241,10 @@
         <li><a href="https://www.tiptoe.fr/fr-fr/blogs/journal/17-idees-deco-amenager-salon-plantes" target="_blank" rel="noopener">17 idées déco pour aménager son salon avec des plantes</a>, sur le journal de Tiptoe</li>
       </ul>
     </div>
-  <p class="centre pale" style="margin-top:36px">Une autre question&nbsp;? <a href="#ecrire">Écris-moi.</a></p>
+  <div class="faq-fin">
+    <img src="dessins/courrier-grenier-m.webp" alt="" width="700" height="471" loading="lazy">
+    <p>Une autre question&nbsp;?<br><a href="#ecrire">Écris-moi, je lis tout.</a></p>
+  </div>
 </div></section>
 
 <section id="view-offrir" class="bande hidden" style="padding-top:40px"><div class="wrap" style="max-width:620px">
