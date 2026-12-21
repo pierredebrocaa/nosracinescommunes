@@ -119,6 +119,15 @@ function medailleSVG(n, niveau) {
   }
   return `<svg class="cernes" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}" aria-hidden="true">${anneaux}<circle cx="${c}" cy="${c}" r="${coeur}" fill="#F7F1E6"/><text x="${c}" y="${c}" dy=".35em" text-anchor="middle" fill="#4A2E22">${n}</text></svg>`;
 }
+// Fiche : deux médailles au plus, les plus belles, dessinées comme les cernes d'un tronc ; le reste en une ligne de texte.
+function medaillesFiche(p) {
+  const m = medailles(p);
+  if (!m.length) return '';
+  const top = [...m].filter(x => x[0] !== '').sort((a, b) => b[3] - a[3]).slice(0, 2);
+  const reste = m.filter(x => !top.includes(x) && x[0] !== '');
+  return `<div class="medailles-fiche">${top.map(x => `<figure class="cerne" title="${x[2]}">${medailleSVG(x[0], x[3])}<figcaption>${x[1]}</figcaption><span class="sr">${x[2]}</span></figure>`).join('')}</div>` +
+    (reste.length ? `<p class="chiffres-fiche">${reste.map(x => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : '');
+}
 function prochaineMedaille(p) {
   if (!p.naissance) return '';
   const [y, mo, d] = p.naissance.split('-').map(Number), a = anneesPleines(p.naissance) + 1;
@@ -833,7 +842,7 @@ function renderPlant(code) {
       ${(() => { const nv = (S.nouvelles[p.code] || []).find(x => x.photo), im = imageDe(p);
         const src = im.photo ? im.src : nv ? imageUrl(nv.photo) : ''; return src ? `<div class="portrait"><img src="${esc(src)}" alt="Photo de ${esc(p.nom)}"></div>` : ''; })()}
       <div><h1>${esc(p.nom)}</h1>${p.message ? `<p class="mot">« ${esc(p.message)} »</p>` : ''}
-        ${(() => { const m = medailles(p).filter(x => x[0] !== ''); return m.length ? `<p class="chiffres-fiche">${m.map(x => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''; })()}</div>
+        ${medaillesFiche(p)}</div>
       <div class="etiq"><div class="titre">Famille de ${esc(root.nom)}</div><dl>
         <dt>Nom</dt><dd class="main">${esc(p.nom)}</dd>
         <dt>Espèce</dt><dd>${esc(root.espece)}</dd>

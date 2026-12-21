@@ -750,3 +750,10 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .faq-fin{display:flex;align-items:center;gap:22px;margin-top:48px;justify-content:center;text-align:left}
 .faq-fin img{width:min(190px,40%);height:auto}
 .faq-fin p{margin:0;font-family:var(--titre);font-size:21px;line-height:1.35}
+
+/* médailles de la fiche : deux au plus, en cernes de bois */
+.medailles-fiche{display:flex;justify-content:center;gap:28px;margin:22px 0 0}
+.cerne{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cerne .cernes{width:auto;height:84px}
+.cerne .cernes text{font-family:Kalam,cursive;font-size:22px}
+.cerne figcaption{font-size:14px;color:var(--texte2)}
