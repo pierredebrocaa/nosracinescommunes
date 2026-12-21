@@ -808,7 +808,7 @@ function renderPlant(code) {
       <h2>C'est fait&nbsp;!</h2>
       <p><span class="main">${esc(p.nom)}</span> est inscrite${p.generation === 0 ? ' et ouvre une nouvelle famille.' : ` dans la famille de ${esc(root.nom)}.`}</p>
       <p class="suite">Cette page est la fiche de ta plante&nbsp;: garde-la.</p>
-      <div class="bienvenue-actions"><a class="btn" href="#" id="vers-fiche">Voir ma fiche</a><a class="btn btn-clair" href="#" id="vers-offrir">Offrir une bouture</a></div>
+      <div class="bienvenue-actions"><a class="btn" href="#" id="vers-fiche">Voir ma fiche</a><a class="btn btn-clair btn-perso" href="#" id="vers-offrir"><img class="perso-img" src="dessins/perso-carton.png" alt="">Offrir une bouture</a></div>
       <p class="suite petit">Tu as déjà fait des boutures de ${esc(p.nom)}&nbsp;? <a href="#inscrire-de-${p.code}">Inscris-les</a> ou envoie-leur son lien.</p>
     </div>` : ''}
     <p class="parente">${par ? cap(par) + '.' : 'Plante mère&nbsp;: sa famille commence avec elle.'}</p>
@@ -859,10 +859,10 @@ function offrirHTML(p, link, titre) {
       <p class="lien-court">${esc(link.replace(/^https?:\/\//, ''))}</p>
       <div class="partage">
         <button class="btn btn-perso" type="button" data-envoyer><img class="perso-img pastille" src="dessins/perso-porte.png" alt=""><span>Envoyer le lien</span></button>
-        <button class="btn btn-clair" type="button" data-copier><span>Copier le lien</span></button>
+        <button class="btn btn-clair btn-perso" type="button" data-copier><img class="perso-img" src="dessins/perso-cles.png" alt=""><span>Copier le lien</span></button>
       </div>
       ${groupeHTML(p, link)}
-      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair btn-perso" href="#etiquette-${p.code}"><img class="perso-img" src="dessins/perso-carton.png" alt="">Imprimer le carton</a></div>${miniCarton(p)}</div>
+      <div class="carton-bloc"><div><p>Tu peux aussi glisser un petit carton dans le pot. Sept dessins au choix.</p><a class="btn btn-clair btn-perso" href="#etiquette-${p.code}"><img class="perso-img" src="dessins/perso-cadre.png" alt="">Imprimer le carton</a></div>${miniCarton(p)}</div>
     </div>`;
 }
 function brancherOffrir(box, p, link) {
