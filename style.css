@@ -749,3 +749,13 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .cerne figcaption{font-size:14px;color:var(--texte2)}
 .partage-pastille{margin-right:8px}
 .objectif-haut span{flex:1 1 auto}.objectif-haut b{flex:none}
+
+/* Boutons coloriés au crayon (dessins de Pierre) */
+.btn{background:url(dessins/btn-vert.png) center/100% 100% no-repeat;color:#1d211c;font:400 22px/1.1 "Patrick Hand",Kalam,cursive;letter-spacing:.02em;padding:13px 32px 11px;border-radius:0;min-height:52px}
+.btn:hover{background:url(dessins/btn-vert.png) center/100% 100% no-repeat;transform:rotate(-1.2deg)}
+.btn-clair,.btn-clair:hover{background:url(dessins/btn-ocre.png) center/100% 100% no-repeat;color:#1d211c;box-shadow:none}
+.btn.btn-wa,.btn.btn-wa:hover{background:url(dessins/btn-vert.png) center/100% 100% no-repeat;color:#1d211c}
+.btn-petit{min-height:44px;font-size:19px;padding:9px 22px 7px}
+.btn:focus-visible{outline:2px dashed #1d211c;outline-offset:4px}
+.bonhomme-pot{display:block;width:104px;height:auto;margin:0 auto 4px}
+.btn-grand{padding:19px 36px 16px;min-height:62px}
