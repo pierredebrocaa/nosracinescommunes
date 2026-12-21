@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,800;1,9..144,400&family=Figtree:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612211622">
+<link rel="stylesheet" href="style.css?v=202612211628">
 </head>
 <body>
 <div id="demo" class="demo hidden">Aperçu : les plantes et articles présentés ici sont imaginaires.</div>
@@ -81,7 +81,7 @@
         <input id="cherche" type="search" placeholder="Chercher une plante par son nom" autocomplete="off">
         <ul id="cherche-res" class="cherche-res"></ul></div>
       <ul class="lignees" id="registre"></ul>
-      <p class="centre"><button type="button" class="btn btn-clair hidden" id="toutes">Voir toutes les familles</button></p>
+      <p class="centre"><button type="button" class="btn btn-clair btn-perso hidden" id="toutes"><img class="perso-img large" src="dessins/perso-foule.png" alt=""><span>Voir toutes les familles</span></button></p>
     </div>
   </div></section>
 
@@ -89,7 +89,7 @@
     <h2>Écris-moi.</h2>
     <img class="illus" src="dessins/courrier-grenier.webp" srcset="dessins/courrier-grenier-m.webp 700w, dessins/courrier-grenier.webp 1100w" sizes="(max-width: 700px) 80vw, 460px" alt="Dessin de Pierre : dans un grenier sous les poutres, un homme lit son courrier à son bureau, à côté d'un pothos, pendant qu'un facteur arrive avec un sac rempli de lettres" width="1100" height="740" loading="lazy">
     <p class="chapo">Une idée, une photo de ta plante, l'histoire de ta bouture&nbsp;? Écris-moi, je lis tout.</p>
-    <p style="margin-top:28px"><a class="btn" id="mail-btn" href="#ecrire">Écrire un e-mail</a></p>
+    <p style="margin-top:28px"><a class="btn btn-perso" id="mail-btn" href="#ecrire"><img class="perso-img" src="dessins/perso-coeur.png" alt="">Écrire un e-mail</a></p>
     <p class="pale" id="mail-txt" style="font-size:15px;margin-top:14px"></p>
     <p class="pale" style="margin-top:28px">Ta question a peut-être déjà sa réponse dans <a href="#questions">les questions fréquentes</a>. Et les nouvelles du projet sont dans <a href="#journal">le journal</a>.</p>
   </div></section>
@@ -271,8 +271,8 @@
 <div id="attente-inscription" class="hidden" role="status" aria-live="polite"><div><span class="rond-attente" aria-hidden="true"></span><p id="attente-msg"></p></div></div>
 <div id="barre-chargement" aria-hidden="true"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="config.js?v=202612211622"></script>
-<script src="quiz.js?v=202612211622"></script>
-<script src="app.js?v=202612211622"></script>
+<script src="config.js?v=202612211628"></script>
+<script src="quiz.js?v=202612211628"></script>
+<script src="app.js?v=202612211628"></script>
 </body>
 </html>

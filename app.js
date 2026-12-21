@@ -265,7 +265,7 @@ function ouvrirDemande(code) {
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="aide">Ton mot et ton e-mail partent à la personne qui soigne ${esc(p.nom)}, pour qu'elle te réponde. Son adresse à elle reste cachée tant qu'elle ne répond pas.</p>
       <p class="err hidden" role="alert"></p>
-      <button class="btn" type="submit">Envoyer ma demande</button>
+      <button class="btn btn-perso" type="submit"><img class="perso-img" src="dessins/perso-coeur.png" alt=""><span>Envoyer ma demande</span></button>
     </form>`;
   const f = z.querySelector('form'), err = f.querySelector('.err'), btn = f.querySelector('button');
   f.querySelector('input').focus();
@@ -276,13 +276,13 @@ function ouvrirDemande(code) {
     err.classList.add('hidden');
     if (!v('prenom')) return dire('Indique ton prénom.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return dire('Indique un e-mail valide, pour qu\'on puisse te répondre.');
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    btn.disabled = true; btn.lastChild.textContent = 'Envoi…';
     try {
       const r = S.demo ? { ok: true } : await (await fetch(CFG.apiUrl, { method: 'POST', body: JSON.stringify({ action: 'demande', code, prenom: v('prenom'), email: v('email'), ville: v('ville'), message: v('message'), website: v('website') }) })).json();
       if (!r.ok) throw new Error(r.error);
       z.innerHTML = `<div class="demande demande-ok" role="status"><p><b>C'est parti.</b> Si elle a encore des boutures, la personne te répondra directement par e-mail.</p>
         <p class="pale">Le jour où tu la reçois, inscris-la avec le nom de sa plante&nbsp;: <span class="main">${esc(p.nom)}</span>.</p></div>`;
-    } catch (x) { dire(x.message || 'L\'envoi n\'a pas marché, réessaie dans un instant.'); btn.disabled = false; btn.textContent = 'Envoyer ma demande'; }
+    } catch (x) { dire(x.message || 'L\'envoi n\'a pas marché, réessaie dans un instant.'); btn.disabled = false; btn.lastChild.textContent = 'Envoyer ma demande'; }
   });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-demande]'); if (b) ouvrirDemande(b.dataset.demande); });
@@ -377,7 +377,7 @@ function renderLignees(toutes) {
   $('#registre').innerHTML = liste.map(ligne).join('') || '<li class="pale">Le registre est encore vide.</li>';
   const b = $('#toutes');
   b.classList.toggle('hidden', toutes || S.roots.length <= LIGNEES_VISIBLES);
-  b.textContent = `Voir les ${S.roots.length} familles`;
+  b.lastChild.textContent = `Voir les ${S.roots.length} familles`;
   b.onclick = () => renderLignees(true);
   $('#cherche').closest('.cherche').classList.toggle('hidden', S.all.length < 8);
 }
@@ -808,7 +808,7 @@ function renderPlant(code) {
       <h2>C'est fait&nbsp;!</h2>
       <p><span class="main">${esc(p.nom)}</span> est inscrite${p.generation === 0 ? ' et ouvre une nouvelle famille.' : ` dans la famille de ${esc(root.nom)}.`}</p>
       <p class="suite">Cette page est la fiche de ta plante&nbsp;: garde-la.</p>
-      <div class="bienvenue-actions"><a class="btn" href="#" id="vers-fiche">Voir ma fiche</a><a class="btn btn-clair btn-perso" href="#" id="vers-offrir"><img class="perso-img" src="dessins/perso-carton.png" alt="">Offrir une bouture</a></div>
+      <div class="bienvenue-actions"><a class="btn btn-perso" href="#" id="vers-fiche"><img class="perso-img" src="dessins/perso-impermeable.png" alt="">Voir ma fiche</a><a class="btn btn-clair btn-perso" href="#" id="vers-offrir"><img class="perso-img" src="dessins/perso-carton.png" alt="">Offrir une bouture</a></div>
       <p class="suite petit">Tu as déjà fait des boutures de ${esc(p.nom)}&nbsp;? <a href="#inscrire-de-${p.code}">Inscris-les</a> ou envoie-leur son lien.</p>
     </div>` : ''}
     <p class="parente">${par ? cap(par) + '.' : 'Plante mère&nbsp;: sa famille commence avec elle.'}</p>
@@ -891,8 +891,8 @@ function groupeHTML(p, link) {
   return `<details class="groupe"><summary>Proposer une bouture dans un groupe (Facebook, voisins, association…)</summary>
     <p class="petit">Un message prêt à copier, à modifier comme tu veux. Celui ou celle qui la recevra n'aura plus qu'à suivre le lien.</p>
     <textarea rows="7">${esc(msgGroupe(p, link))}</textarea>
-    <div class="groupe-actions"><button class="btn btn-clair copier-groupe" type="button">Copier le message</button>
-    <a class="btn btn-clair" href="dessins/visuel-partage.jpg" download="nos-racines-communes.jpg">Télécharger l'image à joindre</a></div>
+    <div class="groupe-actions"><button class="btn btn-clair btn-perso copier-groupe" type="button"><img class="perso-img" src="dessins/perso-cles.png" alt=""><span>Copier le message</span></button>
+    <a class="btn btn-clair btn-perso" href="dessins/visuel-partage.jpg" download="nos-racines-communes.jpg"><img class="perso-img" src="dessins/perso-porte.png" alt="">Télécharger l'image à joindre</a></div>
     <p class="petit psst">Psst&nbsp;: <a href="#questions" data-faq="faq-groupes">on t'a listé des endroits où proposer tes boutures</a>, si tu le souhaites.</p></details>`;
 }
 document.addEventListener('click', e => {
@@ -902,7 +902,7 @@ document.addEventListener('click', e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('.copier-groupe'); if (!b) return;
   const t = b.parentElement.querySelector('textarea');
-  try { await navigator.clipboard.writeText(t.value); b.textContent = 'Message copié'; } catch { t.select(); }
+  try { await navigator.clipboard.writeText(t.value); b.lastChild.textContent = 'Message copié'; } catch { t.select(); }
 });
 function msgDon(p, link) {
   return `Je t'ai offert une bouture de ${p.nom} 🌱 Inscris-la ici pour qu'elle rejoigne sa famille sur Nos racines communes${link ? ' : ' + link : '.'}`;
@@ -941,7 +941,7 @@ function renderEtiquette(code) {
         <p class="aide">Facultatif, quelques mots suffisent.</p></div>
       <div class="champ"><label for="etq-sig">Signé</label>
         <input id="etq-sig" type="text" maxlength="30" value="${esc(p.pseudo || '')}" placeholder="Ton prénom"></div>
-      <p class="centre"><button class="btn" type="button" id="etq-print">Imprimer</button></p>
+      <p class="centre"><button class="btn btn-perso" type="button" id="etq-print"><img class="perso-img" src="dessins/perso-cadre.png" alt="">Imprimer</button></p>
       <p class="aide centre">Sur un papier un peu épais, c'est mieux. Découpe le long des pointillés.</p>
       <p class="aide centre etq-mobile">Pour imprimer, ouvre plutôt cette page sur un ordinateur. Ou envoie simplement le lien de ta plante.</p>
     </div>
@@ -977,13 +977,13 @@ function renderCarnet(code, token) {
     <p class="pale" style="margin-bottom:32px">Une photo, quelques mots : ils s'ajouteront au carnet de sa fiche.</p>
     <form id="fc" novalidate>
       <div class="champ"><label for="fc-photo">Une photo <span class="pale" style="font-weight:400">(facultatif)</span></label>
-        <label class="btn btn-clair" for="fc-photo" id="fc-photo-label" style="cursor:pointer">Choisir une photo</label>
+        <label class="btn btn-clair" for="fc-photo" id="fc-photo-label" style="cursor:pointer"><img class="perso-img" src="dessins/perso-joie.png" alt=""><span>Choisir une photo</span></label>
         <input id="fc-photo" type="file" accept="image/*" class="sr">
         <img id="fc-apercu" class="hidden" alt="" style="display:block;max-width:100%;margin-top:14px;border-radius:12px"></div>
       <div class="champ"><label for="fc-texte">Quelques mots <span class="pale" style="font-weight:400">(facultatif)</span></label>
         <textarea id="fc-texte" rows="4" maxlength="400" placeholder="Elle a fait trois nouvelles feuilles, et elle grimpe sur l'étagère."></textarea></div>
       <p class="err hidden" id="fc-err" role="alert"></p>
-      <p><button class="btn" type="submit" id="fc-submit">Ajouter au carnet</button></p>
+      <p><button class="btn btn-perso" type="submit" id="fc-submit"><img class="perso-img" src="dessins/perso-pot.png" alt=""><span>Ajouter au carnet</span></button></p>
       <p><a href="#plante-${p.code}">Voir la fiche de ${esc(p.nom)}</a></p>
     </form>
     <div class="stock">
@@ -1004,7 +1004,7 @@ function renderCarnet(code, token) {
   let photo = null;
   $('#fc-photo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { photo = await reduire(f, 1400); $('#fc-apercu').src = photo; $('#fc-apercu').classList.remove('hidden'); $('#fc-photo-label').textContent = 'Changer de photo'; }
+    try { photo = await reduire(f, 1400); $('#fc-apercu').src = photo; $('#fc-apercu').classList.remove('hidden'); $('#fc-photo-label').lastChild.textContent = 'Changer de photo'; }
     catch (_) { photo = null; }
   });
   $('#fc').addEventListener('submit', async e => {
@@ -1012,7 +1012,7 @@ function renderCarnet(code, token) {
     const err = $('#fc-err'), btn = $('#fc-submit'), texte = $('#fc-texte').value.trim();
     err.classList.add('hidden');
     if (!photo && !texte) { err.textContent = 'Ajoute une photo ou quelques mots.'; err.classList.remove('hidden'); return; }
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    btn.disabled = true; btn.lastChild.textContent = 'Envoi…';
     try {
       const r = S.demo ? { ok: true } : await (await fetch(CFG.apiUrl, { method: 'POST', body: JSON.stringify({ action: 'nouvelle', code, token, texte, photo: photo ? photo.split(',')[1] : '' }) })).json();
       if (!r.ok) throw new Error(r.error || 'Erreur');
@@ -1020,7 +1020,7 @@ function renderCarnet(code, token) {
       else await load();
       location.hash = 'plante-' + code;
     } catch (x) { err.textContent = x.message || 'L\'envoi n\'a pas marché, réessaie dans un instant.'; err.classList.remove('hidden'); }
-    finally { btn.disabled = false; btn.textContent = 'Ajouter au carnet'; }
+    finally { btn.disabled = false; btn.lastChild.textContent = 'Ajouter au carnet'; }
   });
 }
 
@@ -1039,7 +1039,7 @@ function renderQuiz() {
       <h1>Le quiz des plantes.</h1>
       <p class="chapo">On reconnaît tous les logos des grandes marques, mais on arrive de moins en moins à reconnaître les plantes. Sauras-tu prouver le contraire&nbsp;?</p>
       <p class="quiz-regle">${Q.liste.length} photos, de la plus facile à la plus coriace. Après chaque réponse, un petit mot sur la plante pour savoir si elle est faite pour toi.</p>
-      <button class="btn" id="quiz-go">Commencer</button>
+      <button class="btn btn-perso" id="quiz-go"><img class="perso-img" src="dessins/perso-saute.png" alt="">Commencer</button>
     </div>`;
   $('#quiz-go').onclick = questionQuiz;
 }
@@ -1092,7 +1092,7 @@ function finQuiz() {
       <p class="quiz-score"><strong>${s}</strong>/${n}</p>
       <p class="chapo">${mot}</p>
       <div class="actions entrees">
-        <button class="btn" id="quiz-partage">Défier un ami</button>
+        <button class="btn btn-perso" id="quiz-partage"><img class="perso-img large" src="dessins/perso-courent.png" alt=""><span>Défier un ami</span></button>
         <button class="btn btn-clair" id="quiz-rejouer">Rejouer</button>
       </div>
       <p class="quiz-adopte"><a href="#recre">Retour à la récré</a></p>
@@ -1102,8 +1102,8 @@ function finQuiz() {
   $('#quiz-rejouer').onclick = renderQuiz;
   $('#quiz-partage').onclick = async e => {
     if (navigator.share) { try { await navigator.share({ title: 'Le quiz des plantes', text: texte, url }); } catch (x) {} return; }
-    try { await navigator.clipboard.writeText(texte + ' ' + url); e.target.textContent = 'Lien copié !'; }
-    catch (x) { e.target.insertAdjacentHTML('afterend', `<p class="quiz-lien">${esc(texte)} ${esc(url)}</p>`); }
+    try { await navigator.clipboard.writeText(texte + ' ' + url); $('#quiz-partage').lastChild.textContent = 'Lien copié !'; }
+    catch (x) { $('#quiz-partage').insertAdjacentHTML('afterend', `<p class="quiz-lien">${esc(texte)} ${esc(url)}</p>`); }
   };
 }
 
