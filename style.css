@@ -770,7 +770,7 @@ img.apparait.vu{clip-path:inset(0 0 0 0)}
 .objectif-haut b{font-size:20px;color:var(--vert);font-variant-numeric:tabular-nums}
 .barre{position:relative;height:12px;overflow:visible;margin-top:30px}
 .barre-plein{display:block;width:0;height:100%;border-radius:999px;background:var(--vert);transition:width 1.6s cubic-bezier(.22,1,.36,1)}
-.barre-coureurs{position:absolute;left:0;bottom:6px;width:54px;height:auto;transform:translateX(-62%);transition:left 1.6s cubic-bezier(.22,1,.36,1);animation:trotte .45s ease-in-out 5 alternate;pointer-events:none}
+.barre-coureurs{position:absolute;left:0;bottom:6px;width:54px;height:auto;transform:translateX(-88%);transition:left 1.6s cubic-bezier(.22,1,.36,1);animation:trotte .45s ease-in-out 5 alternate;pointer-events:none}
 @keyframes trotte{from{translate:0 0}to{translate:0 -3px}}
 .objectif-bas{text-align:left;font-size:15px}
 .objectif-bas .main{font-size:1.2em}
